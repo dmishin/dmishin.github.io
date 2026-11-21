@@ -467,7 +467,19 @@ def rebuild(root, drafts):
 def serve(root, port, drafts):
     rebuild(root, drafts)
     cfg = load_config(root)
-    handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(root / cfg["output_dir"]))
+    class Handler(http.server.SimpleHTTPRequestHandler):
+        # Pin common types: on Windows, mimetypes reads the registry, which may map .js to text/plain.
+        extensions_map = {
+            **http.server.SimpleHTTPRequestHandler.extensions_map,
+            ".js": "text/javascript",
+            ".mjs": "text/javascript",
+            ".wasm": "application/wasm",
+            ".css": "text/css",
+            ".json": "application/json",
+            ".svg": "image/svg+xml",
+        }
+
+    handler = functools.partial(Handler, directory=str(root / cfg["output_dir"]))
     httpd = http.server.ThreadingHTTPServer(("127.0.0.1", port), handler)
     threading.Thread(target=httpd.serve_forever, daemon=True).start()
     print(f"serving on http://127.0.0.1:{port}/  (Ctrl+C to stop)")
