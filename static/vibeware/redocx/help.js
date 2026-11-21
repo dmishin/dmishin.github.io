@@ -1,4 +1,4 @@
-// The help page: renders one of the wordgenx docs (copied by build.py) from Markdown.
+// The help page: renders one of the ReDocx docs (copied by build.py) from Markdown.
 // help.html?doc=guide/tables.md#anchor
 "use strict";
 
@@ -69,7 +69,7 @@ function fixLinks(root, current, known) {
 function highlight(root) {
   for (const code of root.querySelectorAll("pre > code")) {
     const lang = (code.className.match(/language-(\S+)/) || [])[1];
-    const mode = { wgx: "wgx", wordgenx: "wgx", wgxs: "wgxs" }[lang];
+    const mode = { rdx: "rdx", redocx: "rdx", rdxs: "rdxs" }[lang];
     if (!mode) continue;
     const text = code.textContent.replace(/\n$/, "");
     code.textContent = "";
@@ -97,7 +97,7 @@ async function main() {
   fixLinks(article, current, known);
   highlight(article);
   const title = docs.find((d) => d.path === current).title;
-  document.title = `${title} · wordgenx`;
+  document.title = `${title} · ReDocx`;
 
   if (location.hash) {
     const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));

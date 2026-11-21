@@ -1,4 +1,4 @@
-// Runs Pyodide and wordgenx off the main thread, so typing never waits for a build.
+// Runs Pyodide and ReDocx off the main thread, so typing never waits for a build.
 // Protocol: the page posts {id, op, ...args}; the worker answers {id, result} or {id, error}.
 // It also posts {progress: "..."} while starting up.
 
@@ -18,7 +18,7 @@ async function start() {
   progress("Loading lxml, Pillow, Pygments…");
   await py.loadPackage(["micropip", "lxml", "pillow", "pygments"]);
   const manifest = await (await fetch("generated/manifest.json")).json();
-  progress("Installing wordgenx…");
+  progress("Installing ReDocx…");
   const wheels = manifest.wheels.map((w) => new URL("generated/" + w, self.location.href).href);
   // the native dependencies came from Pyodide above; the wheels are pure Python
   await py.runPythonAsync(
@@ -75,7 +75,7 @@ const ops = {
     return JSON.parse(bridge.related(main));
   },
 
-  // An uploaded .docx turned into wordgenx source.
+  // An uploaded .docx turned into ReDocx source.
   importDocx({ name, data }) {
     const path = "/work/uploads/" + name;
     mkdirs(path);

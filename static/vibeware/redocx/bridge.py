@@ -15,15 +15,15 @@ import traceback
 import zipfile
 from pathlib import Path
 
-from wordgenx.compiler import InternalError, build
-from wordgenx.syntax import Source
-from wordgenx.syntax.diagnostics import render
-from wordgenx.syntax.format import FormatError, format_source
+from redocx.compiler import InternalError, build
+from redocx.syntax import Source
+from redocx.syntax.diagnostics import render
+from redocx.syntax.format import FormatError, format_source
 
 WORK = Path("/work")
 OUT = Path("/out")
-TEXT_SUFFIXES = (".wgx", ".wgxs", ".bib", ".json", ".csl", ".txt", ".md")
-_PATH_RE = re.compile(r"[\w./-]+\.(?:wgx|wgxs|bib|json|csl)\b")
+TEXT_SUFFIXES = (".rdx", ".rdxs", ".bib", ".json", ".csl", ".txt", ".md")
+_PATH_RE = re.compile(r"[\w./-]+\.(?:rdx|rdxs|bib|json|csl)\b")
 
 
 def _json(value: object) -> str:
@@ -36,7 +36,7 @@ def setup(examples_zip: str) -> None:
     with zipfile.ZipFile(examples_zip) as z:
         z.extractall(WORK)
     # warm up: the first build loads lxml, Pygments and the style tables
-    build(Source(str(WORK / "warmup.wgx"), "= Warm-up\n\nText.\n"))
+    build(Source(str(WORK / "warmup.rdx"), "= Warm-up\n\nText.\n"))
 
 
 def compile_file(main: str) -> str:
@@ -88,7 +88,7 @@ def related(main: str) -> str:
         if str(path) in found or not path.is_file():
             continue
         found.append(str(path))
-        if path.suffix not in (".wgx", ".wgxs", ".txt"):
+        if path.suffix not in (".rdx", ".rdxs", ".txt"):
             continue
         text = path.read_text(encoding="utf-8-sig", errors="replace")
         text = re.sub(r"(?m)(^|(?<=\s))%.*$", "", text)  # names in comments do not count
@@ -101,7 +101,7 @@ def related(main: str) -> str:
 
 def import_docx(upload: str) -> str:
     """Import an uploaded .docx into /work/import/<name>/; JSON: main, files, report."""
-    from wordgenx.importer import import_docx as run_import  # the importer is large
+    from redocx.importer import import_docx as run_import  # the importer is large
 
     path = Path(upload)
     folder = WORK / "import" / path.stem
@@ -120,7 +120,7 @@ def import_docx(upload: str) -> str:
 
 def format_text(name: str, text: str) -> str:
     """`text` in the canonical layout; JSON: text (null when it cannot be formatted), problem."""
-    if name.endswith(".wgxs"):
+    if name.endswith(".rdxs"):
         return _json({"text": None, "problem": "style sheets are not formatted yet"})
     try:
         result = format_source(Source(name, text))

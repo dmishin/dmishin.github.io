@@ -11,16 +11,17 @@ Formula: \ce{Na2B4O7*10H2O}
 ## Properties
 * **Crystal system**: monoclinic.
 * **Crystal shape**: flat elongated hexagonal tablets.
-* **Stability on air**: not stable. After few weeks starts dehydrating, developing growing white spots. Store in tightly closed container.
+* **Stability on air**: not stable. After few weeks starts to dehydrate, developing growing white spots. Store in tightly closed container.
+
 ## Preparation
-Borax can be bought ready. However, it can be prepared too, by adding soda (\ce{NaHCO3}) to water suspension of boric acid (\ce{H3BO3}):
+Borax is easier to buy directly. However, it can be prepared too, by adding soda (\ce{NaHCO3}) to a water suspension of boric acid (\ce{H3BO3}):
 
 \ce{4H3BO3 + 2NaHCO3 -> Na2B4O7 + 7H2O + 2CO2(g)}
 
 ## Growing
 I used the evaporation method. Growth is complicated by low solubility of borax at room temperature.
 
-Solubility in water: 3.3g/100ml at room temperature, up to 30g in boiling water.
+Solubility in water: 3.3g/100ml at room temperature, up to 30g/100ml in boiling water.
 
 ## Safety
 Borax is moderately toxic, avoid ingestion.
@@ -31,4 +32,3 @@ Borax is moderately toxic, avoid ingestion.
 ## References
 
 * [Wiki](https://en.wikipedia.org/wiki/Borax)
-* [Crystal growing site in russian](https://sites.google.com/site/crystallsgrowing/crystal_compounds/borates/sodium_thetraborate)

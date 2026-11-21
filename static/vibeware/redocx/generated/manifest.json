@@ -1,63 +1,67 @@
 {
   "wheels": [
     "wheels/citeproc_py-0.11.1-py3-none-any.whl",
-    "wheels/wordgenx-0.0.1-py3-none-any.whl"
+    "wheels/redocx-0.1.0-py3-none-any.whl"
   ],
   "examples": [
     {
-      "path": "examples/hello.wgx",
-      "title": "Hello, wordgenx"
+      "path": "examples/hello.rdx",
+      "title": "Hello, ReDocx"
     },
     {
-      "path": "examples/syntax-tour.wgx",
+      "path": "examples/syntax-tour.rdx",
       "title": "Syntax tour"
     },
     {
-      "path": "examples/tables.wgx",
+      "path": "examples/tables.rdx",
       "title": "Tables and images"
     },
     {
-      "path": "examples/math.wgx",
+      "path": "examples/math.rdx",
       "title": "Math"
     },
     {
-      "path": "examples/index.wgx",
+      "path": "examples/index.rdx",
       "title": "Index"
     },
     {
-      "path": "examples/citations/citations.wgx",
+      "path": "examples/citations/citations.rdx",
       "title": "Citations"
     },
     {
-      "path": "examples/design-spec/design-spec.wgx",
+      "path": "examples/design-spec/design-spec.rdx",
       "title": "Design specification"
     },
     {
-      "path": "examples/forms/onboarding.wgx",
+      "path": "examples/forms/onboarding.rdx",
       "title": "Fillable form"
     },
     {
-      "path": "examples/magazine/magazine.wgx",
+      "path": "examples/magazine/magazine.rdx",
       "title": "Magazine layout"
     },
     {
-      "path": "examples/media/media.wgx",
+      "path": "examples/media/media.rdx",
       "title": "SVG and embedded documents"
     },
     {
-      "path": "examples/thesis/thesis.wgx",
+      "path": "examples/thesis/thesis.rdx",
       "title": "Thesis (multi-file)"
     },
     {
-      "path": "examples/templates/corporate.wgx",
+      "path": "examples/templates/corporate.rdx",
       "title": "Corporate template"
+    },
+    {
+      "path": "examples/readme-sample.rdx",
+      "title": "README sample"
     }
   ],
   "docs": [
     {
       "path": "guide/README.md",
       "kind": "quickstart",
-      "title": "wordgenx in one page"
+      "title": "redocx in one page"
     },
     {
       "path": "reference.md",
@@ -117,8 +121,13 @@
     {
       "path": "guide/tex.md",
       "kind": "guide",
-      "title": "wordgenx for TeX users"
+      "title": "redocx for TeX users"
+    },
+    {
+      "path": "guide/generating.md",
+      "kind": "guide",
+      "title": "Generating documents"
     }
   ],
-  "wex": "51af665"
+  "wex": "844e257"
 }

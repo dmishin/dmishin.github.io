@@ -1,4 +1,4 @@
-// The page: editor on the left, docx-preview on the right, wordgenx in a worker.
+// The page: editor on the left, docx-preview on the right, ReDocx in a worker.
 "use strict";
 
 const $ = (id) => document.getElementById(id);
@@ -57,17 +57,17 @@ function relative(path) {
   return path.startsWith(root) ? path.slice(root.length) : path.replace(/^\/work\//, "");
 }
 function modeFor(path) {
-  if (/\.(wgx|txt)$/i.test(path)) return "wgx";
-  if (/\.wgxs$/i.test(path)) return "wgxs";
+  if (/\.(rdx|txt)$/i.test(path)) return "rdx";
+  if (/\.rdxs$/i.test(path)) return "rdxs";
   return null;
 }
-const isTextFile = (name) => /\.(wgx|wgxs|txt|bib|json|csl|md)$/i.test(name);
+const isTextFile = (name) => /\.(rdx|rdxs|txt|bib|json|csl|md)$/i.test(name);
 
 // ---------------------------------------------------------------- editor
 
 const editor = CodeMirror($("editor"), {
   value: "",
-  mode: "wgx",
+  mode: "rdx",
   lineNumbers: true,
   lineWrapping: true,
   matchBrackets: true,
@@ -209,7 +209,7 @@ function openExample(path) {
   const main = "/work/" + path;
   state.notes = [];
   openProject(main, dirname(main));
-  try { localStorage.setItem("wgx-example", path); } catch {}
+  try { localStorage.setItem("rdx-example", path); } catch {}
 }
 
 // ---------------------------------------------------------------- compiling
@@ -463,7 +463,7 @@ async function openFiles(fileList) {
     toast("Python is still starting; try again in a moment.");
     return;
   }
-  const sources = files.filter((f) => /\.(wgx|txt)$/i.test(f.name));
+  const sources = files.filter((f) => /\.(rdx|txt)$/i.test(f.name));
   const docxs = files.filter((f) => /\.docx$/i.test(f.name));
 
   if (!sources.length && docxs.length) return importDocx(docxs[0]);
@@ -515,7 +515,7 @@ async function importDocx(file) {
   $("example").value = "";
   await openProject(result.main, result.root);
   if (!state.problemsTouched) setProblemsOpen(true);
-  toast(`Imported ${file.name} as wordgenx source`);
+  toast(`Imported ${file.name} as ReDocx source`);
 }
 
 $("open").onclick = () => $("file-input").click();
@@ -621,13 +621,13 @@ document.addEventListener("click", (e) => {
   if (!e.target.closest(".menu-wrap") || e.target.closest(".menu a")) closeMenu();
 });
 
-// The help menu: the wordgenx documentation, shown by help.html in a new tab.
+// The help menu: the ReDocx documentation, shown by help.html in a new tab.
 function buildHelpMenu(docs) {
   const menu = $("help-menu");
   const link = (doc, hint) => {
     const a = document.createElement("a");
     a.href = "help.html?doc=" + encodeURIComponent(doc.path);
-    a.target = "wgx-help";
+    a.target = "rdx-help";
     a.setAttribute("role", "menuitem");
     const title = document.createElement(hint ? "b" : "span");
     title.textContent = doc.title;
@@ -655,7 +655,7 @@ document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeMenu(
 
 $("zoom").onchange = () => {
   applyZoom();
-  try { localStorage.setItem("wgx-zoom", $("zoom").value); } catch {}
+  try { localStorage.setItem("rdx-zoom", $("zoom").value); } catch {}
 };
 new ResizeObserver(() => { if ($("zoom").value === "fit") applyZoom(); }).observe($("preview-scroll"));
 
@@ -666,10 +666,10 @@ new ResizeObserver(() => { if ($("zoom").value === "fit") applyZoom(); }).observ
     pct = Math.max(20, Math.min(80, pct));
     panes.style.setProperty("--left", pct + "%");
     editor.refresh();
-    try { localStorage.setItem("wgx-split", String(pct)); } catch {}
+    try { localStorage.setItem("rdx-split", String(pct)); } catch {}
   };
   try {
-    const saved = Number(localStorage.getItem("wgx-split"));
+    const saved = Number(localStorage.getItem("rdx-split"));
     if (saved) panes.style.setProperty("--left", saved + "%");
   } catch {}
   bar.addEventListener("pointerdown", (e) => {
@@ -700,7 +700,7 @@ $("example").onchange = (e) => { if (e.target.value) openExample(e.target.value)
 
 async function boot() {
   try {
-    const saved = localStorage.getItem("wgx-zoom");
+    const saved = localStorage.getItem("rdx-zoom");
     if (saved) $("zoom").value = saved;
   } catch {}
 
@@ -722,7 +722,7 @@ async function boot() {
   for (const ex of manifest.examples) select.append(new Option(ex.title, ex.path));
   let first = manifest.examples[0].path;
   try {
-    const saved = localStorage.getItem("wgx-example");
+    const saved = localStorage.getItem("rdx-example");
     if (saved && manifest.examples.some((e) => e.path === saved)) first = saved;
   } catch {}
   select.value = first;
@@ -731,8 +731,8 @@ async function boot() {
   const info = await rpc("start");
   state.ready = true;
   $("loading").hidden = true;
-  console.info(`wordgenx ${manifest.wex} on Python ${info.python}`);
-  $("status").title = `wordgenx ${manifest.wex}, Python ${info.python} (Pyodide)`;
+  console.info(`ReDocx ${manifest.wex} on Python ${info.python}`);
+  $("status").title = `ReDocx ${manifest.wex}, Python ${info.python} (Pyodide)`;
   await refreshTabs();
   compileNow();
 }

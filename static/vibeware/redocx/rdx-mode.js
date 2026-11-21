@@ -1,5 +1,5 @@
-// CodeMirror 5 modes for wordgenx documents (.wgx) and style sheets (.wgxs).
-// They follow the Pygments lexers in wordgenx/highlight.py, and add what an editor wants on
+// CodeMirror 5 modes for ReDocx documents (.rdx) and style sheets (.rdxs).
+// They follow the Pygments lexers in redocx/highlight.py, and add what an editor wants on
 // top: options of commands, math, fenced code blocks, list markers, tables and emphasis.
 
 (function () {
@@ -7,7 +7,7 @@
   const MATH_COMMANDS = new Set(["m", "math"]);
   const RAW_COMMANDS = new Set(["raw", "field", "image", "url", "include", "use", "embed"]);
 
-  CodeMirror.defineMode("wgx", function (config) {
+  CodeMirror.defineMode("rdx", function (config) {
     function comment(stream) {
       stream.skipToEnd();
       return "comment";
@@ -208,7 +208,7 @@
     };
   });
 
-  CodeMirror.defineMode("wgxs", function () {
+  CodeMirror.defineMode("rdxs", function () {
     const KEYWORDS = /^(defaults|paragraph|character|linked|table|numbering|modify|replace|level)\b/;
     const CONDITIONS =
       /^(header-row|first-row|last-row|first-column|last-column|banded-rows|banded-columns|odd|even|top-left-cell|top-right-cell|bottom-left-cell|bottom-right-cell)\b/;
@@ -235,6 +235,6 @@
     };
   });
 
-  CodeMirror.defineMIME("text/x-wgx", "wgx");
-  CodeMirror.defineMIME("text/x-wgxs", "wgxs");
+  CodeMirror.defineMIME("text/x-rdx", "rdx");
+  CodeMirror.defineMIME("text/x-rdxs", "rdxs");
 })();

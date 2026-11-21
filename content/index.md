@@ -3,28 +3,30 @@ title: Programming and Math
 date: 2020-12-29
 ---
 ## [Minkovski plane cellular automata simulator](/minkovski-ca/index.html)
-![Minkovski plane cellular automata](/images/minkovski-ca.png)
+[![Minkovski plane cellular automata](/images/minkovski-ca.png)](/minkovski-ca/index.html)
 
-Simulator of [cellular automata](https://en.wikipedia.org/wiki/Cellular_automaton) that live on the [Minkovski plane](https://en.wikipedia.org/wiki/Minkowski_plane) - a pseudo-metric space, where the distance between two points is given by Δx²−Δy². It has hyperbolas instead of circles, and every cell has infinite number of neighbors. It is inspired by the "[Dichronauts](https://www.gregegan.net/DICHRONAUTS/DICHRONAUTS.html)" novel by Greg Egan.
+A simulator of [cellular automata](https://en.wikipedia.org/wiki/Cellular_automaton) that live on the [Minkovski plane](https://en.wikipedia.org/wiki/Minkowski_plane) - a pseudo-metric space, where the distance between two points is given by Δx²−Δy².
+In this space, hyperbolas play the role of circles, and every cell has infinite number of neighbors. It is inspired by the "[Dichronauts](https://www.gregegan.net/DICHRONAUTS/DICHRONAUTS.html)" novel by Greg Egan.
 
 ## [Hyperbolic cellular automata simulator](/hyperbolic-ca-simulator/index.html)
-![Random cells on a {7;3} tiling](/images/hyperbolic-cells.png)
+[![Random cells on a {7;3} tiling](/images/hyperbolic-cells.png)](/hyperbolic-ca-simulator/index.html)
 
-Simulator of [cellular automata](https://en.wikipedia.org/wiki/Cellular_automaton), acting on an [regular tiling](https://en.wikipedia.org/wiki/Uniform_tilings_in_hyperbolic_plane)of the [hyperbolic plane](https://en.wikipedia.org/wiki/Hyperbolic_geometry).
+A simulator of [cellular automata](https://en.wikipedia.org/wiki/Cellular_automaton), acting on a [regular tiling](https://en.wikipedia.org/wiki/Uniform_tilings_in_hyperbolic_plane) of the [hyperbolic plane](https://en.wikipedia.org/wiki/Hyperbolic_geometry).
 
-
-It supports arbitrary large configurations of cells, limited only by available memory.
+It supports arbitrary large configurations of cells, limited only by available memory. I learned a lot about finitely generated groups when writing it!
 
 ## [Reversible Cellular Automata Simulator](/js-revca/index.html)
 [![Interface](/images/simulator-interface.png?size=640:)](/images/simulator-interface.png)
-Online (no installation needed) simulator of reversible cellular automata with Margolus neighborhood.
+
+Online (no installation needed) simulator of the reversible cellular automata with Margolus neighborhood.
 Blog posts:
 
 * [Introduction to reversible cellular automata and simulator](http://dmishin.blogspot.com/2013/10/reversible-cellular-automata.html).
-* [Single Rotation rule](http://dmishin.blogspot.com/2013/11/the-single-rotation-rule-remarkably.html): remarkably simple and rich rule.
-* [Alternating rules and knightships](http://dmishin.blogspot.com/2014/06/alternating-rules-and-knightships.html)
+* [Single Rotation rule](http://dmishin.blogspot.com/2013/11/the-single-rotation-rule-remarkably.html): remarkably simple and rich rule. It is hard to believe that I am the first to discover it, but I did not see it described anywhere.
+* [Alternating rules and knightships](http://dmishin.blogspot.com/2014/06/alternating-rules-and-knightships.html) - more tricky rulesets that are supported by the simulator. 
 
 ## [Spaceships of the Single Rotation rule](/singlerot-spaceships/singlerot-spaceships.html)
+
 Single Rotation is a simple reversible cellular automaton, that operates on a field with Margolus neighborhood. Random initial conditions in this rule produce lots of different spaceships, some of them are in this catalog.
 See [blog post](#) for details.
 
@@ -51,7 +53,6 @@ This simulator lets you to watch the evolution of the image under reversible rul
 
 - If a 2x2 block of pixeld contains 1 pixel of highly different color, then this block is rotated CV.
 
-
 ## [Simulator of cellular automata with 2 dimensions of time](/t2dca/2dca.html)
 [![](/t2dca/images/screenshot-150-60.png)](/t2dca/2dca.html)
 
@@ -59,4 +60,21 @@ Simulate elementary cellular automata with 1 spatial and 2 temporal dimensions.
 Simulation result is displayed as static 3d object, visualized with Tree.js.
 See also [blog post](http://dmishin.blogspot.com/2014/06/cellular-automata-with-2-temporal.html) about it.
 
+## Vibeware
 
+AI is a fantastic technology, a pinnacle of modern computer science.
+
+It is incredibly useful. It also seems to be extremely destructive for the programming as we know it. 
+Is it for good or for bad? Who knows.
+
+In any case, be AI a bless or a curse, ignoring it will not make it go away.
+
+I often use it to write small tools and experiments that I would be too lazy to write myself. Some of them are in this directory.
+Are they worth publishing? I don't know, to be honest. It seems that a price of small, self-contained software tools fell incredibly low today. Still, some of them might be interesting. Without big pride, I list them here:
+
+### ReDocx: DOCX document compiler and decomiler 
+
+A plain text language inspired by TeX, that compiles to DOCX documents. It is **not** a TeX to DOCX converter, but an entirely different language, tailored to reflect the features of the DOCX format naturally, while being easily editable as a plain text. It it quite complete, supporting most features. In fact, it seems to be more powerful than the Word itself, supporting Latex for math formulas, Bibtex bibliography lists, code blocks with syntax highligting and more.
+
+* [ReDocx Sources](https://github.com/dmishin/redocx)
+* [ReDocx browser demo](./vibeware/redocx/) that runs directly in your browser thanks to Pyodide! (what a time to be alive)

@@ -1,14 +1,14 @@
 # Macros and the standard library
 
-wordgenx has simple macros: named snippets with parameters, expanded where they are used. They save repetition
+redocx has simple macros: named snippets with parameters, expanded where they are used. They save repetition
 and give house conventions a name. They are deliberately not a programming language: there are no conditionals,
 loops or arithmetic, so any source can be compiled safely. For generated documents, write the source from a program
-(a template engine such as Jinja works well) or build the document with the Python API.
+or a template engine such as Jinja: see [Generating documents](generating.md).
 
 ## Constants
 
-```wgx
-\let{product}{wordgenx Compiler}
+```rdx
+\let{product}{redocx Compiler}
 \let{client}{\b{Acme Ltd}}
 
 The \product was built for \client. The \product{}'s output is a Word file.
@@ -19,7 +19,7 @@ space; `\product{}` ends the name where text follows directly.
 
 ## Macros
 
-```wgx
+```rdx
 \define{term}[see]{\style[Strong]{#body}\ix[see=#see]{#body}}
 
 \define{box}[title="Note", color=#E8F0FA]{
@@ -49,9 +49,9 @@ A \term{queue} forms when arrivals outpace service.
 ## Files
 
 ```text
-\include{chapters/02-design.wgx}    the content of another file, here
-\use{macros/house.wgx}             the definitions of a macro file (its content is ignored)
-\use{std:callout}                  a module of the standard library
+\include{chapters/02-design.rdx}    the content of another file, here
+\use{macros/house.rdx}             the definitions of a macro file (its content is ignored)
+\use{std:callout}                  a module of the standard library (only needed with --no-std)
 ```
 
 A file is loaded once, however often it is used. Paths are relative to the file that names them.
@@ -59,15 +59,17 @@ A file is loaded once, however often it is used. Paths are relative to the file 
 ## The standard library
 
 The library holds conveniences Word has no concept of, built only from Word's own parts so that the result stays
-editable. The modules are ordinary `.wgx` files in `src/wordgenx/std/`: read them, or copy one and change it.
+editable. The modules are ordinary `.rdx` files in `src/redocx/std/`: read them, or copy one and change it.
+
+Every module is loaded by default, so its macros work without `\use`. A macro of the same name in your document
+replaces the library's. To leave the library out, pass `--no-std` to `redocx build` or `redocx check`; `--no-latex`
+leaves out only `std:latex`. `\use{std:callout}` then loads that one module.
 
 ### `std:callout`
 
 Highlighted boxes: a borderless one-cell table with a shaded background and a bold title.
 
-```wgx
-\use{std:callout}
-
+```rdx
 \note{Plain information.}
 \tip[title="Shortcut"]{Press F9 to update all fields.}
 \warning{Refunds older than 180 days are rejected.}
@@ -85,9 +87,7 @@ Highlighted boxes: a borderless one-cell table with a shaded background and a bo
 Signature blocks for approvals and contracts: underlined tabs in a borderless table, the way they are built by hand
 in Word.
 
-```wgx
-\use{std:signature}
-
+```rdx
 \signature-block[party="the Customer", name="Jane Doe", role="Director"]
 
 \approval[role="Approved by"]
@@ -97,6 +97,23 @@ in Word.
 |-------|---------|
 | `\signature-block` | `party`, `name`, `role` |
 | `\approval` | `role` ("Approved by") |
+
+### `std:latex`
+
+Common LaTeX commands, each defined as its redocx form, so text typed from LaTeX habit works.
+
+```rdx
+\chapter{Results}
+
+The rate is \textbf{high} and H\textsubscript{2}O is \texttt{water}.
+
+\newpage
+```
+
+It covers `\textbf`, `\textit`, `\underline`, `\texttt`, `\textsc`, `\textsuperscript`, `\textsubscript`,
+`\newline`, `\today`, `\ldots`, `\dots`, `\chapter`, `\subsection`, `\subsubsection`, `\newpage`, `\clearpage`,
+`\tableofcontents`, `\listoffigures`, `\listoftables` and `\thepage`. Other LaTeX commands are errors that say what
+to write instead; see [redocx for TeX users](tex.md).
 
 ## How far macros go
 
@@ -108,5 +125,5 @@ in Word.
 | call macros from macros, forward `#body` | redefine built-in commands |
 | keep a house library in a file | use a macro inside a text option (`title={\product}` is an error) |
 
-When you need more, generate the source. Because every short form has a command form and options are named, a
-generated `.wgx` file is easy to write and to read back.
+When you need more, [generate the source](generating.md). Because every short form has a command form and options are named, a
+generated `.rdx` file is easy to write and to read back.

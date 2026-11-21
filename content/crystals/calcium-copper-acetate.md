@@ -13,6 +13,7 @@ Formula: \ce{CaCu(CH3COO)4*6H2O}. Calcium copper acetate is on the left; crystal
 * **Crystal shape**: straight octagonal prism
 * **Stability on air**: stable
 * **Color**: blue
+
 ## Preparation
 The chemicals to grow the above crystals can be prepared from widely available compounds: vinegar, chalk and copper sulphate.
 
@@ -20,31 +21,35 @@ The easiest one is calcium acetate \ce{Ca(CH3COO)2}. I have obtained it by treat
 
 \ce{CaCO3 + 2CH3COOH → Ca(CH3COO)2 + H2O + CO2(g)}
 
-Copper II acetate \ce{Cu(CH3COO)2} is a bit harder to make. I've made it electrochemically, by dissolving copper anode in acetic acid. An easier way would be the following 2-step reaction, starting from copper (II) sulphate \ce{CuSO4}.
+Copper II acetate \ce{Cu(CH3COO)2} is a bit harder to make. I prepared it electrochemically, by dissolving copper anode in acetic acid. However, an easier way would be the following 2-step reaction, starting from copper (II) sulphate \ce{CuSO4}.
 
-First, dissolve some \ce{CuSO4} in water and add baking soda \ce{NaHCO3}. Sodium carbonate or hydroxide are fine too. Again, CO2 gas will release (beware of foam), and green-blue sediment of the basic copper (II) carbonate will form:
+First, dissolve some \ce{CuSO4} in water and add baking soda \ce{NaHCO3}. Sodium carbonate or hydroxide are fine too. Again, \ce{CO2} gas releases (beware of foam), and green-blue sediment of the basic copper (II) carbonate will form:
 
 \ce{2CuSO4 + 2NaHCO3 -> CuCO3*Cu(OH)2(s) + Na2SO4 + CO2(g)}
 
-Let the sediment to precipitate, remove excess of the liquid, then dissolve the sediment it in the acetic acid:
+Let the sediment to precipitate, decant excess liquid, then dissolve the sediment in the acetic acid:
 
 \ce{CuCO3*Cu(OH)2 + 4CH3COOH -> 2Cu(CH3COO)2 + 2H2O + CO2(g)}
 
-You will obtain blue solution of the copper (II) acetate. Again, carbon dioxide gas would form, so don't add a lot of acid at once. In case you are getting dark-blue precipitate, add more water: copper acetate has relatively low solubility in water.
+You would obtain dark blue solution of the copper (II) acetate. Again, carbon dioxide gas would form, so don't add a lot of acid at once. In case you are getting dark-blue precipitate, add more water: copper acetate has relatively low solubility in water.
+
 ## Growing
 
-Important point on this compound: it won't crystallize from a solution, containing stoichiometric amounts of \ce{Ca} and \ce{Cu} acetates. From such solution, copper acetate will crystallize first. This is probably caused by very low solubility of the latter.
+Crystals of this doulbe salt are prepared by crystallizing solution, containing both acetates together.
 
-Double copper-calcium acetate will crystallize, if solution contain \ce{Ca} and \ce{Cu} ions in at least 4:1 ratio.
+However, there is an **important caveat**": it won't crystallize from a solution containing stoichiometric amounts of \ce{Ca} and \ce{Cu} acetates. Whether one tries to crystallize such solution, significaltly less soluble [copper acetate](./copper-acetate.md) will crystallize first. This is probably caused by very low solubility of the latter.
 
-I've made the solution by dissolving dried acetates of copper and calcium in hot water, in proportion 7.2g of calcium acetate per 2g of copper acetate. If the solution was concentrated enough, then after cooling it, light blue crystals of double salt copper-calcium acetate will form spontaneously. If you instead see dark-blue crystals of copper acetate, the, calcium is probably not enough. If you don't have any crystals, then there is too much water, let it evaporate in the warm place.
+Double copper-calcium acetate would only crystallize if the solution contain \ce{Ca} and \ce{Cu} ions in the 4:1 ratio or more.
 
-Growing method was the usual slow evaporation.
+I've made the solution by dissolving dried acetates of copper and calcium in hot water, in proportion 7.2g of calcium acetate per 2g of copper acetate. If the solution was concentrated enough, then after cooling it, light blue crystals of double salt copper-calcium acetate would form spontaneously. If you instead see dark-blue crystals of copper acetate, the amount of calcium acetate is probably not enough. If you don't get any crystals, then there is too much water, let it evaporate in a warm place.
+
+Growing method I used was the usual slow evaporation.
+
 [![Calcium Copper Acetate](/crystals/images/calcium-copper-acetate/big-cu-ca.jpg?size=640:)](/crystals/images/calcium-copper-acetate/big-cu-ca.jpg)
 
 
 ## Safety
-Copper compounds are mildly toxic.
+Copper compounds are toxic and harmful for aquatic life. Avoid ingestion and wash your hands. Concentrated acetic acid is dangerous.
 
 ## More photos
 
@@ -58,4 +63,3 @@ Copper compounds are mildly toxic.
 ## References
 
 * [My blog](http://dmishin.blogspot.ru/2014/03/crystal-growing-acetates-of-copper-and.html)
-* [Crystal growing site in Russian](https://sites.google.com/site/crystallsgrowing/crystal_compounds/acetates/copper_calcium_acetate)
