@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Hilbert Pong</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #000; color: #555; font: 12px system-ui, sans-serif; overflow: hidden; }
+  #wrap { display: flex; gap: 16px; align-items: center; justify-content: center; height: 100%; box-sizing: border-box; }
+  #views { display: flex; gap: 16px; align-items: center; justify-content: center; }
+  #side { display: none; }
+  canvas { display: block; background: #000; image-rendering: pixelated; }
+  #reveal { display: none; background: #06080c; cursor: grab; image-rendering: auto; }
+  body.reveal #reveal { display: block; }
+
+  #hud { position: fixed; top: 8px; left: 0; right: 0; text-align: center; color: #777; font-size: 14px; font-variant-numeric: tabular-nums; pointer-events: none; }
+  #hud b { color: #ddd; font-weight: 600; }
+  #hud .lives { color: #e66; }
+  #hud .wide { color: #4bd; }
+  #hud .revealed { color: #fb4; font-size: 11px; font-weight: 700; letter-spacing: .12em; border: 1px solid #a73; border-radius: 3px; padding: 0 5px; margin-left: 10px; vertical-align: 2px; }
+  #hud2 { position: fixed; top: 28px; left: 0; right: 0; text-align: center; color: #666; font-size: 11px; font-variant-numeric: tabular-nums; pointer-events: none; }
+  #notes { position: fixed; top: 48px; left: 0; right: 0; display: flex; flex-direction: column; align-items: center; gap: 2px; pointer-events: none; }
+  .note { font-size: 16px; font-weight: 700; text-shadow: 0 0 6px #000, 0 0 2px #000; animation: note 1.6s ease-out forwards; }
+  .note.score { color: #eee; }
+  .note.prize { color: #7f8; }
+  .note.good  { color: #7f8; }
+  .note.bad   { color: #f55; }
+  .note.dim   { color: #888; }
+  .note.reveal { color: #fb4; }
+  @keyframes note {
+    0%   { opacity: 0; transform: translateY(6px) scale(.9); }
+    10%  { opacity: 1; transform: translateY(0) scale(1.08); }
+    20%  { transform: scale(1); }
+    65%  { opacity: 1; }
+    100% { opacity: 0; transform: translateY(-14px); }
+  }
+  button, .btn { pointer-events: auto; font: inherit; font-size: 12px; color: #888; background: #111; border: 1px solid #333; border-radius: 4px; padding: 2px 10px; cursor: pointer; text-decoration: none; }
+  button:hover, .btn:hover { color: #ddd; border-color: #666; }
+  #endBtn, #helpBtn { margin-left: 12px; }
+  body.over #endBtn { visibility: hidden; }
+
+  /* panels: game over and start screen share one look */
+  .panel { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; pointer-events: none; }
+  body.over #over, body.start #start { display: flex; }
+  .panel .box { pointer-events: auto; background: rgba(0,0,0,.8); border: 1px solid #333; border-radius: 10px; padding: 26px 40px; text-align: center; color: #aaa; font-size: 16px; max-width: calc(100vw - 24px); box-sizing: border-box; }
+  @media (max-width: 480px) { .panel .box { padding: 20px 18px; } }
+  .panel h1 { margin: 0 0 14px; font-size: 26px; color: #eee; letter-spacing: .08em; }
+  .panel .big { font-size: 34px; color: #fff; font-weight: 700; }
+  .panel .new { color: #fd5; font-weight: 700; margin-top: 6px; }
+  .panel .small { font-size: 13px; color: #888; margin-top: 2px; }
+  .panel .revealedNote { color: #fb4; font-size: 13px; margin-top: 8px; }
+  .panel button { margin-top: 18px; font-size: 14px; padding: 5px 16px; }
+  .panel .controls { margin-top: 16px; font-size: 13px; line-height: 1.8; color: #999; text-align: left; display: inline-block; }
+  .panel .controls b { color: #ddd; font-weight: 600; }
+  .panel .what { display: block; margin-top: 12px; font-size: 13px; color: #79a; }
+  body.touch .keysOnly, body:not(.touch) .touchOnly { display: none !important; }
+  #start #playBtn { font-size: 16px; padding: 7px 28px; color: #ddd; }
+  body.start #hud, body.start #hud2 { visibility: hidden; }
+
+  /* ---- touch devices ---- */
+  body.touch { touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; overscroll-behavior: none; }
+  body.touch #endBtn, body.touch #helpBtn, body.touch #help { display: none; }
+  body.touch #wrap { padding: 50px 8px 8px; gap: 8px; }
+  body.touch #side { display: flex; flex-direction: column; gap: 8px; min-width: 0; min-height: 0; }
+  body.touch #pad { flex: 1; min-height: 0; position: relative; border: 1px dashed #2a2f38; border-radius: 12px;
+    background: radial-gradient(circle, #1d222b 1.2px, transparent 1.6px) 0 0 / 22px 22px; }
+  #padHint { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center;
+    color: #556; font-size: 15px; pointer-events: none; transition: opacity 1.2s; }
+  #pad.used #padHint { opacity: 0; }
+  #touchBar { display: flex; gap: 8px; }
+  #touchBar button { flex: 1; font-size: 15px; padding: 12px 0; border-radius: 10px; color: #aaa; touch-action: manipulation; }
+  #touchBar button.on { color: #fb4; border-color: #a73; }
+  body.touch.portrait #wrap { flex-direction: column; justify-content: flex-start; }
+  body.touch.portrait #views { flex-direction: column; gap: 8px; }
+  body.touch.portrait #side { flex: 1; align-self: stretch; }
+  body.touch.landscape #wrap { flex-direction: row; padding-top: 50px; }
+  body.touch.landscape #side { align-self: stretch; flex: 1; max-width: 42%; }
+
+  #help { position: fixed; bottom: 6px; left: 0; right: 0; text-align: center; pointer-events: none; }
+  body.nohelp #help { display: none; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <div id="views">
+    <canvas id="screen" width="512" height="512"></canvas>
+    <canvas id="reveal" width="512" height="512"></canvas>
+  </div>
+  <div id="side">
+    <div id="pad"><div id="padHint">drag here to move the bat</div></div>
+    <div id="touchBar">
+      <button id="tPause" tabindex="-1">⏸ pause</button>
+      <button id="tReveal" tabindex="-1">👁 reveal</button>
+      <button id="tEnd" tabindex="-1">✕ end</button>
+      <button id="tHelp" tabindex="-1">?</button>
+    </div>
+  </div>
+</div>
+<div id="hud"><span id="stats"></span><button id="endBtn" tabindex="-1" title="End game (Esc)">end game</button><a id="helpBtn" class="btn" href="help.html" target="_blank" tabindex="-1">what is it?</a></div>
+<div id="hud2"></div>
+<div id="notes"></div>
+<div id="over" class="panel"><div class="box">
+  <h1>GAME OVER</h1>
+  <div>score</div><div class="big" id="finalScore">0</div>
+  <div class="revealedNote" id="revealedNote">you used reveal: this game counts as revealed</div>
+  <div style="margin-top:14px">high score <b id="finalBest">0</b></div>
+  <div class="small">revealed <span id="finalBestRevealed">0</span></div>
+  <div class="new" id="newBest">new high score!</div>
+  <button id="againBtn" tabindex="-1">play again (Enter)</button>
+</div></div>
+<div id="start" class="panel"><div class="box">
+  <h1>HILBERT PONG</h1>
+  <div style="margin-top:14px">high score <b id="startBest">0</b></div>
+  <div class="small">revealed <span id="startBestRevealed">0</span></div>
+  <div class="controls keysOnly">
+    <b>arrows / WASD</b> move the bat<br>
+    <b>R</b> reveal the secret (cheat!)<br>
+    <b>Space</b> pause &nbsp;·&nbsp; <b>Esc</b> end game &nbsp;·&nbsp; <b>+ / −</b> speed
+  </div>
+  <div class="controls touchOnly">
+    <b>drag</b> on the pad to move the bat<br>
+    <b>👁 reveal</b> reveal the secret (cheat!)<br>
+    <b>⏸</b> pause &nbsp;·&nbsp; <b>✕</b> end game
+  </div>
+  <div><button id="playBtn" tabindex="-1"><span class="keysOnly">play (Enter)</span><span class="touchOnly">play</span></button></div>
+  <a class="what" href="help.html" target="_blank">what is it?</a>
+</div></div>
+<div id="help">arrows / WASD: move bat &nbsp;·&nbsp; R: reveal 3D &nbsp;·&nbsp; Space: pause &nbsp;·&nbsp; + / −: speed &nbsp;·&nbsp; Esc: end game &nbsp;·&nbsp; H: hide this</div>
+<script>
+"use strict";
+
+// ---------------------------------------------------------------------------
+// Hilbert mapping: 64x64x64 cube  <->  1D index (2^18)  <->  512x512 screen
+// (John Skilling's transpose algorithm, "Programming the Hilbert curve", 2004)
+// ---------------------------------------------------------------------------
+const N3 = 64, B3 = 6;     // cube side, bits per axis
+const N2 = 512, B2 = 9;    // screen side, bits per axis
+const TOTAL_BITS = 18;     // 3*6 == 2*9
+
+function axesToTranspose(X, b, n) {
+  const M = 1 << (b - 1);
+  for (let Q = M; Q > 1; Q >>= 1) {
+    const P = Q - 1;
+    for (let i = 0; i < n; i++) {
+      if (X[i] & Q) X[0] ^= P;
+      else { const t = (X[0] ^ X[i]) & P; X[0] ^= t; X[i] ^= t; }
+    }
+  }
+  for (let i = 1; i < n; i++) X[i] ^= X[i - 1];
+  let t = 0;
+  for (let Q = M; Q > 1; Q >>= 1) if (X[n - 1] & Q) t ^= Q - 1;
+  for (let i = 0; i < n; i++) X[i] ^= t;
+}
+
+function transposeToAxes(X, b, n) {
+  const N = 2 << (b - 1);
+  let t = X[n - 1] >> 1;
+  for (let i = n - 1; i > 0; i--) X[i] ^= X[i - 1];
+  X[0] ^= t;
+  for (let Q = 2; Q !== N; Q <<= 1) {
+    const P = Q - 1;
+    for (let i = n - 1; i >= 0; i--) {
+      if (X[i] & Q) X[0] ^= P;
+      else { t = (X[0] ^ X[i]) & P; X[0] ^= t; X[i] ^= t; }
+    }
+  }
+}
+
+function hilbert3(x, y, z) {
+  const X = [x, y, z];
+  axesToTranspose(X, B3, 3);
+  let d = 0;
+  for (let j = 0; j < TOTAL_BITS; j++) d = (d << 1) | ((X[j % 3] >> (B3 - 1 - ((j / 3) | 0))) & 1);
+  return d;
+}
+
+function hilbert2inv(d) {
+  const Y = [0, 0];
+  for (let j = 0; j < TOTAL_BITS; j++) Y[j % 2] |= ((d >> (TOTAL_BITS - 1 - j)) & 1) << (B2 - 1 - (j >> 1));
+  transposeToAxes(Y, B2, 2);
+  return Y; // [px, py]
+}
+
+// voxel (x + 64*y + 4096*z)  ->  pixel (px + 512*py)
+const MAP = new Uint32Array(N3 * N3 * N3);
+for (let z = 0; z < N3; z++)
+  for (let y = 0; y < N3; y++)
+    for (let x = 0; x < N3; x++) {
+      const [px, py] = hilbert2inv(hilbert3(x, y, z));
+      MAP[x + N3 * y + N3 * N3 * z] = px + N2 * py;
+    }
+
+// ---------------------------------------------------------------------------
+// Tuning (all sizes in voxels, the cube is [0,64)^3, the open face is z = 0)
+// ---------------------------------------------------------------------------
+const BALL_R = 3, BALL_HALO = 13;
+const BAT_HW_NORMAL = 9, BAT_HW_WIDE = 15, BAT_T = 2, BAT_HALO = 9;
+const BLOCK_HS = 7, BLOCK_HALO = 5, BLOCK_COUNT = 2, BLOCK_MIN_Z = 26;
+const PRIZE_HS = 4, PRIZE_HALO = 11, PRIZE_SPEED = 14, PRIZE_CHANCE = 1 / 3;
+const WIDE_TIME = 12;            // seconds of wide bat
+const START_LIVES = 10;
+const BASE_SPEED = 24;           // ball, voxels per second
+const BAT_SPEED = 55;
+
+const PTS_BLOCK = 100, PTS_BAT = 250, PTS_WALL = 5, PTS_SECOND = 1, PTS_PRIZE = 500;
+
+const BALL_COLOR   = [255, 150, 40];
+const BAT_COLOR    = [175, 225, 255];   // whitish blue (also used in the reveal view)
+const BAT_COLOR_B  = [90, 190, 255];    // the bat pulses between BAT_COLOR and this
+const BAT_PULSE_PERIOD = 1;             // seconds
+const BAT_PULSE_SIZE = 0.12;            // ± fraction of the bat's half-width (visual only)
+const BLOCK_BLUE   = [50, 70, 255];
+const BLOCK_GREEN  = [30, 210, 90];
+const PRIZE_COLOR  = [90, 255, 110];
+const DANGER_COLOR = [255, 30, 20];
+const HALO_START = 0.55;         // halo brightness right next to a core
+const DANGER_DIST = 36;          // how far from the open face an aura starts to redden
+const BLOCK_PULSE_PERIOD = 4;    // seconds for blue -> green -> blue
+
+const HS_KEY = "hilbertPong.highScore";                   // games played without reveal
+const HS_KEY_REVEALED = "hilbertPong.highScoreRevealed";  // games where reveal was used
+
+// ---------------------------------------------------------------------------
+// Helpers
+// ---------------------------------------------------------------------------
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const lerpColor = (a, b, t) => a.map((c, i) => c + (b[i] - c) * t);
+const rnd = (a, b) => a + Math.random() * (b - a);
+
+// Shared aura law for anything heading toward the open face (ball, prizes):
+// as it nears the face the aura reddens and pulses faster and deeper.
+function updateAura(o, frontOffset, movingOut, baseFreq, dt) {
+  o.danger = movingOut ? clamp(1 - (o.z - BAT_T - frontOffset) / DANGER_DIST, 0, 1) : 0;
+  o.phase += 2 * Math.PI * (baseFreq + 6 * o.danger) * dt;
+  o.flash = Math.max(0, o.flash - dt / 0.25);
+}
+function auraLook(o, color, baseAmp) {
+  const pulse = 0.5 + 0.5 * Math.sin(o.phase);
+  const amp = baseAmp + (1 - baseAmp) * o.danger;
+  return {
+    gain: (1 + 0.8 * o.flash) * (1 - 0.6 * amp + amp * pulse),
+    color: lerpColor(color, DANGER_COLOR, o.danger),
+  };
+}
+
+// ---------------------------------------------------------------------------
+// Sound
+// ---------------------------------------------------------------------------
+let audio = null;
+function ensureAudio() {
+  if (!audio) audio = new (window.AudioContext || window.webkitAudioContext)();
+  if (audio.state === "suspended") audio.resume();
+}
+function blip(freq, dur, type, gain, slideTo, delay = 0) {
+  if (!audio || demo) return;
+  const t = audio.currentTime + delay;
+  const o = audio.createOscillator(), g = audio.createGain();
+  o.type = type;
+  o.frequency.setValueAtTime(freq, t);
+  if (slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, t + dur);
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(gain, t + 0.005);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.connect(g).connect(audio.destination);
+  o.start(t); o.stop(t + dur + 0.02);
+}
+const seq = (freqs, step, dur, type, gain, delay = 0) =>
+  freqs.forEach((f, i) => blip(f, dur, type, gain, 0, delay + i * step));
+
+const snd = {
+  wall:      () => blip(520, 0.09, "sine", 0.25),
+  bat:       () => blip(880, 0.12, "triangle", 0.3, 1320),
+  bump:      () => blip(130, 0.14, "square", 0.08, 70),
+  lost:      () => blip(420, 0.6, "sawtooth", 0.12, 60),
+  spawn:     () => seq([660, 990], 0.09, 0.15, "sine", 0.2),
+  block:     () => { blip(1600, 0.16, "square", 0.08, 400); blip(800, 0.1, "triangle", 0.2); },
+  prizeOut:  () => seq([1568, 2093, 2637], 0.05, 0.08, "sine", 0.12),
+  prizeMiss: () => blip(500, 0.35, "sine", 0.15, 180),
+  wide:      () => blip(250, 0.35, "sawtooth", 0.1, 900),
+  shrink:    () => blip(900, 0.35, "sawtooth", 0.07, 250),
+  points:    () => seq([988, 1319], 0.08, 0.2, "square", 0.1),
+  life:      () => seq([523, 659, 784, 1047], 0.07, 0.15, "triangle", 0.22),
+  gameOver:  () => seq([392, 330, 262, 196], 0.22, 0.3, "sawtooth", 0.1),
+  highScore: () => seq([523, 659, 784, 1047, 784, 1047], 0.11, 0.18, "square", 0.09, 1.0),
+};
+
+// ---------------------------------------------------------------------------
+// Game state
+// ---------------------------------------------------------------------------
+const ball = { x: 32, y: 32, z: 32, vx: 0, vy: 0, vz: 1, hidden: 0, flash: 0, phase: 0, danger: 0 };
+const bat = { x: 32, y: 32, hw: BAT_HW_NORMAL, flash: 0, blocked: 0, wide: 0 };
+let blocks = [], prizes = [];
+let score = 0, lives = START_LIVES, over = false, secondAcc = 0, clock = 0;
+let speedMul = 1, paused = false;
+let highScore = 0, highScoreRevealed = 0;
+try {
+  highScore = +localStorage.getItem(HS_KEY) || 0;
+  highScoreRevealed = +localStorage.getItem(HS_KEY_REVEALED) || 0;
+} catch (e) {}
+let revealed = false;        // did the player look at the 3D view during this game?
+let demo = true;             // start screen: the game plays itself, silently and unscored
+const revealOpen = () => document.body.classList.contains("reveal");
+
+function launch() {
+  ball.x = ball.y = ball.z = 32;
+  ball.hidden = 0; ball.flash = 0;
+  const a = Math.random() * Math.PI * 2;
+  const vz = 0.55 + Math.random() * 0.3;
+  const s = Math.sqrt(1 - vz * vz);
+  ball.vx = Math.cos(a) * s; ball.vy = Math.sin(a) * s; ball.vz = vz;
+  snd.spawn();
+}
+
+function spawnBlock() {
+  const gap = 4;
+  for (let tries = 0; tries < 300; tries++) {
+    const b = {
+      x: rnd(BLOCK_HS, N3 - BLOCK_HS), y: rnd(BLOCK_HS, N3 - BLOCK_HS), z: rnd(BLOCK_MIN_Z, N3 - BLOCK_HS),
+      age: 0, phase0: Math.random() * Math.PI * 2,
+    };
+    const far = (o, d) => Math.max(Math.abs(o.x - b.x), Math.abs(o.y - b.y), Math.abs(o.z - b.z)) >= d;
+    if (!blocks.every(o => far(o, 2 * BLOCK_HS + gap))) continue;
+    if (!far({ x: 32, y: 32, z: 32 }, BLOCK_HS + BALL_R + gap)) continue;   // keep the launch point clear
+    if (!far(ball, BLOCK_HS + BALL_R + 2 * gap)) continue;                 // never appear on the ball
+    blocks.push(b);
+    return;
+  }
+}
+
+function newGame() {
+  score = 0; lives = START_LIVES; over = false; secondAcc = 0;
+  revealed = revealOpen();   // starting with the 3D view open counts too
+  blocks = []; prizes = [];
+  for (let i = 0; i < BLOCK_COUNT; i++) spawnBlock();
+  bat.x = bat.y = 32; bat.hw = BAT_HW_NORMAL; bat.wide = 0;
+  document.body.classList.remove("over");
+  launch();
+}
+
+function gameOver() {
+  if (over || demo) return;
+  over = true;
+  prizes = [];
+  ball.hidden = 0;
+  const isNew = score > (revealed ? highScoreRevealed : highScore);
+  if (isNew) {
+    if (revealed) highScoreRevealed = score; else highScore = score;
+    try { localStorage.setItem(revealed ? HS_KEY_REVEALED : HS_KEY, String(score)); } catch (e) {}
+  }
+  document.getElementById("finalScore").textContent = score;
+  document.getElementById("finalBest").textContent = highScore;
+  document.getElementById("finalBestRevealed").textContent = highScoreRevealed;
+  document.getElementById("revealedNote").style.display = revealed ? "" : "none";
+  document.getElementById("newBest").textContent = revealed ? "new revealed high score!" : "new high score!";
+  document.getElementById("newBest").style.display = isNew ? "" : "none";
+  document.body.classList.add("over");
+  snd.gameOver();
+  if (isNew) snd.highScore();
+}
+
+// short-lived event notifications, newest on top; small score ticks are not shown
+const notesEl = document.getElementById("notes");
+function notify(text, kind) {
+  if (demo) return;
+  const n = document.createElement("div");
+  n.className = "note " + kind;
+  n.textContent = text;
+  notesEl.prepend(n);
+  n.addEventListener("animationend", () => n.remove());
+  while (notesEl.children.length > 5) notesEl.lastChild.remove();
+}
+
+// ---------------------------------------------------------------------------
+// Input
+// ---------------------------------------------------------------------------
+const keys = new Set();
+
+// actions shared by keys and touch buttons
+function setPaused(p) {
+  paused = p && !over && !demo;
+  document.getElementById("tPause").textContent = paused ? "▶ play" : "⏸ pause";
+}
+function togglePause() { setPaused(!paused); }
+function toggleReveal() {
+  document.body.classList.toggle("reveal"); resize();
+  document.getElementById("tReveal").classList.toggle("on", revealOpen());
+  if (revealOpen() && !over && !revealed) { revealed = true; notify("revealed", "reveal"); }
+}
+function openHelp() { setPaused(true); window.open("help.html", "_blank"); }
+
+addEventListener("keydown", e => {
+  ensureAudio();
+  const k = e.key.toLowerCase();
+  if (demo && (k === "enter" || k === " ")) { e.preventDefault(); startGame(); return; }
+  if (k === "r") toggleReveal();
+  else if (k === "h") document.body.classList.toggle("nohelp");
+  else if (k === " ") togglePause();
+  else if (k === "+" || k === "=") speedMul = Math.min(4, speedMul * 1.25);
+  else if (k === "-" || k === "_") speedMul = Math.max(0.2, speedMul / 1.25);
+  else if (k === "escape") gameOver();
+  else if (k === "enter") { if (over) newGame(); }
+  else keys.add(k);
+  if (k.startsWith("arrow") || k === " ") e.preventDefault();
+});
+addEventListener("keyup", e => keys.delete(e.key.toLowerCase()));
+addEventListener("blur", () => keys.clear());
+addEventListener("pointerdown", ensureAudio);
+document.getElementById("helpBtn").addEventListener("mousedown", e => e.preventDefault());   // keep keyboard on the game
+document.getElementById("helpBtn").addEventListener("click", () => setPaused(true));   // don't lose lives while reading
+// pause when the page is hidden (switching apps or tabs)
+document.addEventListener("visibilitychange", () => { if (document.hidden) setPaused(true); });
+
+// ---- touch: buttons ----
+for (const [id, fn] of [["tPause", togglePause], ["tReveal", toggleReveal], ["tEnd", gameOver], ["tHelp", openHelp]])
+  document.getElementById(id).addEventListener("click", e => { ensureAudio(); fn(); });
+
+// ---- touch: relative "touchpad" drag anywhere except buttons and the 3D view ----
+// Relative on purpose: touching a spot never jumps the bat there, so the finger
+// gives no more information about the bat's true position than the arrow keys.
+let padDX = 0, padDY = 0, padPointer = null, padLast = null;
+const padEl = document.getElementById("pad");
+const padSens = () => (N3 - 2 * BAT_HW_NORMAL) / Math.max(200, padEl.clientWidth || Math.min(innerWidth, innerHeight) * 0.9);
+addEventListener("pointerdown", e => {
+  if (e.pointerType === "mouse" || padPointer !== null) return;
+  if (e.target.closest("button, a, #reveal, .panel .box")) return;
+  enableTouch();
+  padPointer = e.pointerId; padLast = [e.clientX, e.clientY];
+});
+addEventListener("pointermove", e => {
+  if (e.pointerId !== padPointer) return;
+  padDX += e.clientX - padLast[0]; padDY += e.clientY - padLast[1];
+  padLast = [e.clientX, e.clientY];
+  padEl.classList.add("used");
+});
+const padEnd = e => { if (e.pointerId === padPointer) padPointer = null; };
+addEventListener("pointerup", padEnd);
+addEventListener("pointercancel", padEnd);
+
+// vibration is only allowed after the user has touched the page
+const haptic = ms => {
+  if (demo || !document.body.classList.contains("touch") || !navigator.vibrate) return;
+  if (navigator.userActivation && !navigator.userActivation.hasBeenActive) return;
+  navigator.vibrate(ms);
+};
+
+function enableTouch() {
+  if (document.body.classList.contains("touch")) return;
+  document.body.classList.add("touch");
+  document.getElementById("againBtn").textContent = "play again";
+  resize();
+}
+for (const [id, fn] of [["endBtn", gameOver], ["againBtn", newGame]]) {
+  const b = document.getElementById(id);
+  b.addEventListener("mousedown", e => e.preventDefault());   // never take keyboard focus
+  b.addEventListener("click", fn);
+}
+
+// ---------------------------------------------------------------------------
+// Simulation
+// ---------------------------------------------------------------------------
+function keepBallMovingInZ() {
+  const m = Math.hypot(ball.vx, ball.vy, ball.vz);
+  ball.vx /= m; ball.vy /= m; ball.vz /= m;
+  if (Math.abs(ball.vz) < 0.4) {
+    const sgn = Math.sign(ball.vz) || 1;
+    const k = Math.sqrt((1 - 0.16) / (ball.vx * ball.vx + ball.vy * ball.vy));
+    ball.vx *= k; ball.vy *= k; ball.vz = 0.4 * sgn;
+  }
+}
+
+function wallBounce() { ball.flash = 1; score += PTS_WALL; snd.wall(); }
+
+function hitBlock(i) {
+  const b = blocks[i];
+  blocks.splice(i, 1);
+  score += PTS_BLOCK; notify("+" + PTS_BLOCK, "score");
+  ball.flash = 1;
+  snd.block();
+  if (Math.random() < PRIZE_CHANCE) {
+    const types = ["wide", "points", "life"];
+    prizes.push({ x: b.x, y: b.y, z: b.z, type: types[Math.floor(Math.random() * 3)], flash: 0, phase: 0, danger: 0 });
+    snd.prizeOut(); notify("prize!", "prize");
+  }
+  spawnBlock();
+}
+
+function catchPrize(p) {
+  bat.flash = 1;
+  if (p.type === "wide") {
+    bat.wide = WIDE_TIME; bat.hw = BAT_HW_WIDE;     // refresh, never stacks
+    snd.wide(); notify("wide bat", "prize");
+  } else if (p.type === "points") {
+    score += PTS_PRIZE; snd.points(); notify("+" + PTS_PRIZE, "prize");
+  } else {
+    lives++; snd.life(); notify("+1 life", "good");
+  }
+}
+
+function step(dt) {
+  clock += dt;
+  for (const b of blocks) b.age += dt;
+
+  // bat
+  let mx = 0, my = 0;
+  if (keys.has("arrowleft") || keys.has("a")) mx -= 1;
+  if (keys.has("arrowright") || keys.has("d")) mx += 1;
+  if (keys.has("arrowup") || keys.has("w")) my += 1;
+  if (keys.has("arrowdown") || keys.has("s")) my -= 1;
+  if (bat.wide > 0) {
+    bat.wide -= dt;
+    if (bat.wide <= 0) { bat.wide = 0; bat.hw = BAT_HW_NORMAL; snd.shrink(); notify("bat back to normal", "dim"); }
+  }
+  if (demo) {
+    padDX = padDY = 0;
+    if (ball.hidden <= 0) { bat.x = clamp(ball.x, bat.hw, N3 - bat.hw); bat.y = clamp(ball.y, bat.hw, N3 - bat.hw); }
+    mx = my = 0;
+  }
+  const sens = padSens();
+  const px = padDX * sens, py = -padDY * sens;           // screen y grows downward
+  padDX = padDY = 0;
+  const wantX = bat.x + mx * BAT_SPEED * dt + px, wantY = bat.y + my * BAT_SPEED * dt + py;
+  bat.x = clamp(wantX, bat.hw, N3 - bat.hw);
+  bat.y = clamp(wantY, bat.hw, N3 - bat.hw);
+  // a finger moves in bursts, so remember a push into an edge for a moment
+  bat.padPushX = px && bat.x !== wantX ? 0.2 : Math.max(0, (bat.padPushX || 0) - dt);
+  bat.padPushY = py && bat.y !== wantY ? 0.2 : Math.max(0, (bat.padPushY || 0) - dt);
+  const blocked = ((mx && bat.x !== wantX) || bat.padPushX > 0 ? 1 : 0) | ((my && bat.y !== wantY) || bat.padPushY > 0 ? 2 : 0);
+  if (blocked & ~bat.blocked) { bat.flash = 1; snd.bump(); haptic(15); }   // newly pushing against an edge
+  bat.blocked = blocked;
+  bat.flash = Math.max(0, bat.flash - dt / 0.3);
+
+  if (over) return;
+
+  // time bonus
+  secondAcc += dt;
+  while (secondAcc >= 1) { secondAcc -= 1; score += PTS_SECOND; }
+
+  // prizes: fly straight at the open face
+  for (const p of prizes) {
+    const prevFront = p.z - PRIZE_HS;
+    p.z -= PRIZE_SPEED * speedMul * dt;
+    updateAura(p, PRIZE_HS, true, 0.6, dt);
+    const front = p.z - PRIZE_HS;
+    if (prevFront >= BAT_T && front < BAT_T &&
+        Math.abs(p.x - bat.x) <= bat.hw + PRIZE_HS && Math.abs(p.y - bat.y) <= bat.hw + PRIZE_HS) {
+      p.dead = true; catchPrize(p);
+    } else if (p.z + PRIZE_HS < 0) {
+      p.dead = true; snd.prizeMiss(); notify("prize lost", "dim");
+    }
+  }
+  prizes = prizes.filter(p => !p.dead);
+
+  // ball
+  if (ball.hidden > 0) {
+    ball.danger = 0;
+    ball.hidden -= dt;
+    if (ball.hidden <= 0) launch();
+    return;
+  }
+
+  const sp = BASE_SPEED * speedMul * dt;
+  const prevZ = ball.z;
+  ball.x += ball.vx * sp; ball.y += ball.vy * sp; ball.z += ball.vz * sp;
+
+  if (ball.x < BALL_R)      { ball.x = BALL_R;      ball.vx =  Math.abs(ball.vx); wallBounce(); }
+  if (ball.x > N3 - BALL_R) { ball.x = N3 - BALL_R; ball.vx = -Math.abs(ball.vx); wallBounce(); }
+  if (ball.y < BALL_R)      { ball.y = BALL_R;      ball.vy =  Math.abs(ball.vy); wallBounce(); }
+  if (ball.y > N3 - BALL_R) { ball.y = N3 - BALL_R; ball.vy = -Math.abs(ball.vy); wallBounce(); }
+  if (ball.z > N3 - BALL_R) { ball.z = N3 - BALL_R; ball.vz = -Math.abs(ball.vz); wallBounce(); }
+
+  // blocks: sphere vs cube, bounce off the face that was hit
+  for (let i = 0; i < blocks.length; i++) {
+    const b = blocks[i];
+    const n = [
+      ball.x - clamp(ball.x, b.x - BLOCK_HS, b.x + BLOCK_HS),
+      ball.y - clamp(ball.y, b.y - BLOCK_HS, b.y + BLOCK_HS),
+      ball.z - clamp(ball.z, b.z - BLOCK_HS, b.z + BLOCK_HS),
+    ];
+    const d2 = n[0] * n[0] + n[1] * n[1] + n[2] * n[2];
+    if (d2 >= BALL_R * BALL_R) continue;
+    const v = [ball.vx, ball.vy, ball.vz];
+    const src = d2 > 1e-9 ? n : v.map(c => -c);          // centre inside the cube: just reverse
+    let ax = 0;
+    for (let a = 1; a < 3; a++) if (Math.abs(src[a]) > Math.abs(src[ax])) ax = a;
+    v[ax] = (Math.sign(src[ax]) || 1) * Math.abs(v[ax]);
+    [ball.vx, ball.vy, ball.vz] = v;
+    keepBallMovingInZ();
+    hitBlock(i);
+    break;
+  }
+
+  // bat: crossing its front face
+  const face = BAT_T + BALL_R;
+  if (ball.vz < 0 && prevZ >= face && ball.z < face) {
+    const dx = ball.x - bat.x, dy = ball.y - bat.y;
+    const reach = bat.hw + BALL_R + 1;            // generous: any overlap counts
+    if (Math.abs(dx) <= reach && Math.abs(dy) <= reach) {
+      ball.z = face;
+      ball.vz = Math.abs(ball.vz);
+      ball.vx += 0.5 * dx / reach;                // off-centre hits deflect, so you can aim
+      ball.vy += 0.5 * dy / reach;
+      keepBallMovingInZ();
+      ball.flash = 1;
+      score += PTS_BAT; notify("+" + PTS_BAT, "score");
+      snd.bat();
+    }
+  }
+
+  // escaped
+  if (ball.z < -BALL_R) {
+    if (!demo) {
+      lives--;
+      snd.lost(); notify("−1 life", "bad"); haptic(70);
+      if (lives <= 0) { gameOver(); return; }
+    }
+    ball.hidden = 0.9;
+  }
+
+  updateAura(ball, BALL_R, ball.vz < 0, 1.5, dt);
+}
+
+// ---------------------------------------------------------------------------
+// Hilbert screen
+// ---------------------------------------------------------------------------
+const screen = document.getElementById("screen");
+const sctx = screen.getContext("2d");
+const img = sctx.createImageData(N2, N2);
+const px = img.data;
+
+function falloff(d, halo) {          // d = distance outside the core
+  if (d <= 0) return 1;
+  if (d >= halo) return 0;
+  const t = 1 - d / halo;
+  return HALO_START * t * t;
+}
+
+function addVoxel(x, y, z, k, c) {
+  const p = MAP[x + N3 * y + N3 * N3 * z] * 4;
+  px[p] += c[0] * k; px[p + 1] += c[1] * k; px[p + 2] += c[2] * k; px[p + 3] = 255;
+}
+
+// axis-aligned box with a halo around it
+function splatBox(cx, cy, cz, hx, hy, hz, halo, coreColor, coreGain, haloColor, haloGain) {
+  const x0 = Math.max(0, Math.floor(cx - hx - halo)), x1 = Math.min(N3 - 1, Math.ceil(cx + hx + halo));
+  const y0 = Math.max(0, Math.floor(cy - hy - halo)), y1 = Math.min(N3 - 1, Math.ceil(cy + hy + halo));
+  const z0 = Math.max(0, Math.floor(cz - hz - halo)), z1 = Math.min(N3 - 1, Math.ceil(cz + hz + halo));
+  for (let z = z0; z <= z1; z++) {
+    const dz = Math.max(0, Math.abs(z + 0.5 - cz) - hz);
+    for (let y = y0; y <= y1; y++) {
+      const dy = Math.max(0, Math.abs(y + 0.5 - cy) - hy);
+      for (let x = x0; x <= x1; x++) {
+        const dx = Math.max(0, Math.abs(x + 0.5 - cx) - hx);
+        const d = Math.sqrt(dx * dx + dy * dy + dz * dz);
+        if (d === 0) addVoxel(x, y, z, coreGain, coreColor);
+        else {
+          const k = falloff(d, halo);
+          if (k > 0) addVoxel(x, y, z, k * haloGain, haloColor);
+        }
+      }
+    }
+  }
+}
+
+// sphere with a halo around it
+function splatBall(cx, cy, cz, r, halo, coreColor, haloColor, haloGain) {
+  const R = r + halo;
+  const x0 = Math.max(0, Math.floor(cx - R)), x1 = Math.min(N3 - 1, Math.ceil(cx + R));
+  const y0 = Math.max(0, Math.floor(cy - R)), y1 = Math.min(N3 - 1, Math.ceil(cy + R));
+  const z0 = Math.max(0, Math.floor(cz - R)), z1 = Math.min(N3 - 1, Math.ceil(cz + R));
+  for (let z = z0; z <= z1; z++) {
+    const dz = z + 0.5 - cz;
+    for (let y = y0; y <= y1; y++) {
+      const dy = y + 0.5 - cy;
+      for (let x = x0; x <= x1; x++) {
+        const dx = x + 0.5 - cx;
+        const d = Math.sqrt(dx * dx + dy * dy + dz * dz) - r;
+        if (d <= 0) addVoxel(x, y, z, 1, coreColor);
+        else {
+          const k = falloff(d, halo);
+          if (k > 0) addVoxel(x, y, z, k * haloGain, haloColor);
+        }
+      }
+    }
+  }
+}
+
+const blockColor = b => lerpColor(BLOCK_BLUE, BLOCK_GREEN, 0.5 + 0.5 * Math.sin(2 * Math.PI * clock / BLOCK_PULSE_PERIOD + b.phase0));
+const blockFade = b => Math.min(1, b.age / 0.5);
+const batGain = () => 1 + 1.3 * bat.flash;
+// visual-only pulse: size and colour; collisions keep using bat.hw
+const batPulse = () => 0.5 + 0.5 * Math.sin(2 * Math.PI * clock / BAT_PULSE_PERIOD);
+const batVisualHW = () => bat.hw * (1 + BAT_PULSE_SIZE * (2 * batPulse() - 1));
+const batColor = () => lerpColor(BAT_COLOR_B, BAT_COLOR, batPulse());
+
+function renderScreen() {
+  px.fill(0);
+
+  const bg = batGain();
+  const bhw = batVisualHW(), bc = batColor();
+  splatBox(bat.x, bat.y, BAT_T / 2, bhw, bhw, BAT_T / 2, BAT_HALO, bc, bg, bc, bg);
+
+  for (const b of blocks) {
+    const c = blockColor(b), f = blockFade(b);
+    splatBox(b.x, b.y, b.z, BLOCK_HS, BLOCK_HS, BLOCK_HS, BLOCK_HALO, c, f, c, 0.8 * f);
+  }
+
+  for (const p of prizes) {
+    const { gain, color } = auraLook(p, PRIZE_COLOR, 0.35);
+    splatBox(p.x, p.y, p.z, PRIZE_HS, PRIZE_HS, PRIZE_HS, PRIZE_HALO, PRIZE_COLOR, 1, color, gain);
+  }
+
+  if (!over && ball.hidden <= 0) {
+    const { gain, color } = auraLook(ball, BALL_COLOR, 0);
+    splatBall(ball.x, ball.y, ball.z, BALL_R, BALL_HALO, BALL_COLOR, color, gain);
+  }
+
+  sctx.putImageData(img, 0, 0);
+}
+
+// ---------------------------------------------------------------------------
+// Reveal: the real 3D scene (drag to rotate)
+// ---------------------------------------------------------------------------
+const reveal = document.getElementById("reveal");
+const rctx = reveal.getContext("2d");
+let yaw = 0.45, pitch = 0.35;
+{
+  let drag = null;
+  reveal.addEventListener("pointerdown", e => { drag = [e.clientX, e.clientY]; reveal.setPointerCapture(e.pointerId); });
+  reveal.addEventListener("pointermove", e => {
+    if (!drag) return;
+    yaw += (e.clientX - drag[0]) * 0.01;
+    pitch = clamp(pitch + (e.clientY - drag[1]) * 0.01, -1.4, 1.4);
+    drag = [e.clientX, e.clientY];
+  });
+  reveal.addEventListener("pointerup", () => drag = null);
+}
+
+function proj(x, y, z) {
+  const X = x - 32, Y = y - 32, Z = z - 32;
+  const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+  const x1 = X * cy - Z * sy, z1 = X * sy + Z * cy;
+  const y2 = Y * cp - z1 * sp, z2 = Y * sp + z1 * cp;
+  const f = 560 / (z2 + 170);
+  return [256 + x1 * f, 256 - y2 * f, f, z2];
+}
+
+const rgba = (c, a) => `rgba(${c.map(Math.round).join(",")},${a})`;
+const CUBE_FACES = [[0, 1, 3, 2], [4, 5, 7, 6], [0, 1, 5, 4], [2, 3, 7, 6], [0, 2, 6, 4], [1, 3, 7, 5]];
+
+function renderReveal() {
+  const c = rctx;
+  c.clearRect(0, 0, 512, 512);
+  c.lineWidth = 1;
+
+  // box
+  c.strokeStyle = "#3a4250";
+  c.beginPath();
+  for (const a of [0, N3]) for (const b of [0, N3]) {
+    let p = proj(0, a, b), q = proj(N3, a, b); c.moveTo(p[0], p[1]); c.lineTo(q[0], q[1]);
+    p = proj(a, 0, b); q = proj(a, N3, b); c.moveTo(p[0], p[1]); c.lineTo(q[0], q[1]);
+    p = proj(a, b, 0); q = proj(a, b, N3); c.moveTo(p[0], p[1]); c.lineTo(q[0], q[1]);
+  }
+  c.stroke();
+
+  const poly = pts => { c.beginPath(); pts.forEach((p, i) => i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); c.closePath(); };
+
+  const drawCube = (x, y, z, h, color, fillA, lineA) => {
+    const P = [];
+    for (let i = 0; i < 8; i++) P.push(proj(x + (i & 1 ? h : -h), y + (i & 2 ? h : -h), z + (i & 4 ? h : -h)));
+    c.fillStyle = rgba(color, fillA); c.strokeStyle = rgba(color, lineA);
+    for (const f of CUBE_FACES) { poly(f.map(i => P[i])); c.fill(); c.stroke(); }
+  };
+
+  const items = [];
+
+  items.push({ depth: proj(bat.x, bat.y, BAT_T)[3], draw: () => {
+    const bhw = batVisualHW(), bc = batColor();
+    poly([[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([sx, sy]) => proj(bat.x + sx * bhw, bat.y + sy * bhw, BAT_T)));
+    c.fillStyle = rgba(bc, Math.min(1, 0.55 * batGain())); c.strokeStyle = rgba(bc, 1);
+    c.fill(); c.stroke();
+  }});
+
+  for (const b of blocks) {
+    const col = blockColor(b), f = blockFade(b);
+    items.push({ depth: proj(b.x, b.y, b.z)[3], draw: () => drawCube(b.x, b.y, b.z, BLOCK_HS, col, 0.12 * f, 0.9 * f) });
+  }
+
+  for (const p of prizes) {
+    const { gain, color } = auraLook(p, PRIZE_COLOR, 0.35);
+    items.push({ depth: proj(p.x, p.y, p.z)[3], draw: () => {
+      const [x, y, f] = proj(p.x, p.y, p.z);
+      const g = c.createRadialGradient(x, y, 0, x, y, (PRIZE_HS + PRIZE_HALO) * f);
+      g.addColorStop(0, rgba(color, Math.min(1, 0.35 * gain))); g.addColorStop(1, rgba(color, 0));
+      c.fillStyle = g; c.beginPath(); c.arc(x, y, (PRIZE_HS + PRIZE_HALO) * f, 0, Math.PI * 2); c.fill();
+      drawCube(p.x, p.y, p.z, PRIZE_HS, PRIZE_COLOR, 0.35, 1);
+    }});
+  }
+
+  if (!over && ball.hidden <= 0) {
+    items.push({ depth: proj(ball.x, ball.y, ball.z)[3], draw: () => {
+      const { gain, color } = auraLook(ball, BALL_COLOR, 0);
+      c.strokeStyle = rgba(BALL_COLOR, 0.35);           // depth marker on the walls
+      poly([[0, 0], [N3, 0], [N3, N3], [0, N3]].map(([x, y]) => proj(x, y, ball.z))); c.stroke();
+      const [x, y, f] = proj(ball.x, ball.y, ball.z);
+      const g = c.createRadialGradient(x, y, 0, x, y, (BALL_R + BALL_HALO) * f);
+      const r0 = BALL_R / (BALL_R + BALL_HALO);
+      g.addColorStop(0, rgba(BALL_COLOR, 1));
+      g.addColorStop(r0, rgba(BALL_COLOR, 1));
+      g.addColorStop(r0 + 0.01, rgba(color, Math.min(1, 0.3 * gain)));
+      g.addColorStop(1, rgba(color, 0));
+      c.fillStyle = g;
+      c.beginPath(); c.arc(x, y, (BALL_R + BALL_HALO) * f, 0, Math.PI * 2); c.fill();
+    }});
+  }
+
+  items.sort((a, b) => b.depth - a.depth).forEach(it => it.draw());   // far to near
+}
+
+// ---------------------------------------------------------------------------
+// HUD
+// ---------------------------------------------------------------------------
+const statsEl = document.getElementById("stats");
+const hud2El = document.getElementById("hud2");
+let lastHud = "";
+function renderHud() {
+  let s = `score <b>${score}</b> &nbsp;·&nbsp; lives <b class="lives">${lives}</b> &nbsp;·&nbsp; best ${highScore}`;
+  if (revealed && !over) s += `<span class="revealed">REVEALED</span>`;
+  if (bat.wide > 0) s += ` &nbsp;·&nbsp; <span class="wide">wide bat ${Math.ceil(bat.wide)}s</span>`;
+  if (paused && !over) s += ` &nbsp;·&nbsp; paused`;
+  if (s !== lastHud) { statsEl.innerHTML = s; lastHud = s; }
+  const s2 = `revealed best ${highScoreRevealed}`;
+  if (hud2El.textContent !== s2) hud2El.textContent = s2;
+}
+
+// ---------------------------------------------------------------------------
+function resize() {
+  const panes = revealOpen() ? 2 : 1;
+  const body = document.body;
+  let size;
+  if (!body.classList.contains("touch")) {
+    const avail = Math.min((innerWidth - 16 * (panes + 1)) / panes, innerHeight - 30);
+    size = avail >= 1024 ? Math.floor(avail / 512) * 512 : Math.max(256, Math.floor(avail));
+  } else {
+    const portrait = innerHeight >= innerWidth;
+    body.classList.toggle("portrait", portrait);
+    body.classList.toggle("landscape", !portrait);
+    const TOP = 50, PAD = 8, GAP = 8, BAR = 52, MIN_PAD = panes === 1 ? 140 : 70;
+    if (portrait) {
+      // views stacked, then the pad (at least MIN_PAD tall) and the button bar
+      const h = innerHeight - TOP - PAD - BAR - MIN_PAD - GAP * (panes + 1);
+      size = Math.min(innerWidth - 2 * PAD, h / panes);
+    } else {
+      // views side by side on the left, pad and buttons on the right
+      const w = innerWidth * 0.62 - PAD - GAP * panes;
+      size = Math.min(w / panes, innerHeight - TOP - PAD);
+    }
+    size = Math.max(120, Math.floor(size));
+  }
+  for (const cv of [screen, reveal]) cv.style.width = cv.style.height = size + "px";
+}
+// touch UI: on coarse-pointer devices (now or when that changes), or after the first touch
+const coarseMQ = matchMedia("(pointer: coarse)");
+if (coarseMQ.matches) document.body.classList.add("touch");
+coarseMQ.addEventListener("change", e => { if (e.matches) enableTouch(); });
+addEventListener("resize", resize);
+resize();
+
+// start screen with the demo running behind it
+function showStart() {
+  demo = true;
+  setPaused(false);
+  document.getElementById("startBest").textContent = highScore;
+  document.getElementById("startBestRevealed").textContent = highScoreRevealed;
+  document.body.classList.add("start");
+  newGame();
+}
+function startGame() {
+  if (!demo) return;
+  ensureAudio();
+  demo = false;
+  setPaused(false);
+  document.body.classList.remove("start");
+  newGame();
+}
+{
+  const b = document.getElementById("playBtn");
+  b.addEventListener("mousedown", e => e.preventDefault());
+  b.addEventListener("click", startGame);
+}
+showStart();
+
+let last = performance.now();
+function frame(now) {
+  const dt = Math.min(0.05, (now - last) / 1000);
+  last = now;
+  if (!paused) step(dt);
+  renderScreen();
+  if (document.body.classList.contains("reveal")) renderReveal();
+  renderHud();
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

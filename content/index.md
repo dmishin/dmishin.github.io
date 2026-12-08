@@ -78,3 +78,9 @@ A plain text language inspired by TeX, that compiles to DOCX documents. It is **
 
 * [ReDocx Sources](https://github.com/dmishin/redocx)
 * [ReDocx browser demo](./vibeware/redocx/) that runs directly in your browser thanks to Pyodide! (what a time to be alive)
+
+### Hilbert pong
+A cute simple game of pong in 3d. There is, however, a trick: 3D space is mapped to the screen using Hilbert curves! Can a person learn to play it? Who knows. I almost managed to. AI tools make writing such experiments so easy!
+
+* [Hilbert pong](./vibeware/hilbert-pong)
+* [Hilbert pong sources](https://github.com/dmishin/hilbert-pong) (MIT)
