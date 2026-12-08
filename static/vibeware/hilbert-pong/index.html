@@ -87,45 +87,45 @@
     <canvas id="reveal" width="512" height="512"></canvas>
   </div>
   <div id="side">
-    <div id="pad"><div id="padHint">drag here to move the bat</div></div>
+    <div id="pad"><div id="padHint">Drag here to move the bat</div></div>
     <div id="touchBar">
-      <button id="tPause" tabindex="-1">⏸ pause</button>
-      <button id="tReveal" tabindex="-1">👁 reveal</button>
-      <button id="tEnd" tabindex="-1">✕ end</button>
+      <button id="tPause" tabindex="-1">⏸ Pause</button>
+      <button id="tReveal" tabindex="-1">👁 Reveal</button>
+      <button id="tEnd" tabindex="-1">✕ End</button>
       <button id="tHelp" tabindex="-1">?</button>
     </div>
   </div>
 </div>
-<div id="hud"><span id="stats"></span><button id="endBtn" tabindex="-1" title="End game (Esc)">end game</button><a id="helpBtn" class="btn" href="help.html" target="_blank" tabindex="-1">what is it?</a></div>
+<div id="hud"><span id="stats"></span><button id="endBtn" tabindex="-1" title="End game (Esc)">End game</button><a id="helpBtn" class="btn" href="help.html" target="_blank" tabindex="-1">What is this?</a></div>
 <div id="hud2"></div>
 <div id="notes"></div>
 <div id="over" class="panel"><div class="box">
   <h1>GAME OVER</h1>
-  <div>score</div><div class="big" id="finalScore">0</div>
-  <div class="revealedNote" id="revealedNote">you used reveal: this game counts as revealed</div>
-  <div style="margin-top:14px">high score <b id="finalBest">0</b></div>
-  <div class="small">revealed <span id="finalBestRevealed">0</span></div>
-  <div class="new" id="newBest">new high score!</div>
-  <button id="againBtn" tabindex="-1">play again (Enter)</button>
+  <div>Score</div><div class="big" id="finalScore">0</div>
+  <div class="revealedNote" id="revealedNote">You used reveal: this game counts as revealed</div>
+  <div style="margin-top:14px">High score <b id="finalBest">0</b></div>
+  <div class="small">Revealed <span id="finalBestRevealed">0</span></div>
+  <div class="new" id="newBest">New high score!</div>
+  <button id="againBtn" tabindex="-1">Play again (Enter)</button>
 </div></div>
 <div id="start" class="panel"><div class="box">
   <h1>HILBERT PONG</h1>
-  <div style="margin-top:14px">high score <b id="startBest">0</b></div>
-  <div class="small">revealed <span id="startBestRevealed">0</span></div>
+  <div style="margin-top:14px">High score <b id="startBest">0</b></div>
+  <div class="small">Revealed <span id="startBestRevealed">0</span></div>
   <div class="controls keysOnly">
-    <b>arrows / WASD</b> move the bat<br>
+    <b>Arrows / WASD</b> move the bat<br>
     <b>R</b> reveal the secret (cheat!)<br>
     <b>Space</b> pause &nbsp;·&nbsp; <b>Esc</b> end game &nbsp;·&nbsp; <b>+ / −</b> speed
   </div>
   <div class="controls touchOnly">
-    <b>drag</b> on the pad to move the bat<br>
-    <b>👁 reveal</b> reveal the secret (cheat!)<br>
+    <b>Drag</b> on the pad to move the bat<br>
+    <b>👁 Reveal</b> reveal the secret (cheat!)<br>
     <b>⏸</b> pause &nbsp;·&nbsp; <b>✕</b> end game
   </div>
-  <div><button id="playBtn" tabindex="-1"><span class="keysOnly">play (Enter)</span><span class="touchOnly">play</span></button></div>
-  <a class="what" href="help.html" target="_blank">what is it?</a>
+  <div><button id="playBtn" tabindex="-1"><span class="keysOnly">Play (Enter)</span><span class="touchOnly">Play</span></button></div>
+  <a class="what" href="help.html" target="_blank">What is this?</a>
 </div></div>
-<div id="help">arrows / WASD: move bat &nbsp;·&nbsp; R: reveal 3D &nbsp;·&nbsp; Space: pause &nbsp;·&nbsp; + / −: speed &nbsp;·&nbsp; Esc: end game &nbsp;·&nbsp; H: hide this</div>
+<div id="help">Arrows / WASD: move bat &nbsp;·&nbsp; R: reveal (cheat!) &nbsp;·&nbsp; Space: pause &nbsp;·&nbsp; + / −: speed &nbsp;·&nbsp; Esc: end game &nbsp;·&nbsp; H: hide this</div>
 <script>
 "use strict";
 
@@ -351,7 +351,7 @@ function gameOver() {
   document.getElementById("finalBest").textContent = highScore;
   document.getElementById("finalBestRevealed").textContent = highScoreRevealed;
   document.getElementById("revealedNote").style.display = revealed ? "" : "none";
-  document.getElementById("newBest").textContent = revealed ? "new revealed high score!" : "new high score!";
+  document.getElementById("newBest").textContent = revealed ? "New revealed high score!" : "New high score!";
   document.getElementById("newBest").style.display = isNew ? "" : "none";
   document.body.classList.add("over");
   snd.gameOver();
@@ -378,13 +378,13 @@ const keys = new Set();
 // actions shared by keys and touch buttons
 function setPaused(p) {
   paused = p && !over && !demo;
-  document.getElementById("tPause").textContent = paused ? "▶ play" : "⏸ pause";
+  document.getElementById("tPause").textContent = paused ? "▶ Play" : "⏸ Pause";
 }
 function togglePause() { setPaused(!paused); }
 function toggleReveal() {
   document.body.classList.toggle("reveal"); resize();
   document.getElementById("tReveal").classList.toggle("on", revealOpen());
-  if (revealOpen() && !over && !revealed) { revealed = true; notify("revealed", "reveal"); }
+  if (revealOpen() && !over && !revealed) { revealed = true; notify("Revealed", "reveal"); }
 }
 function openHelp() { setPaused(true); window.open("help.html", "_blank"); }
 
@@ -446,7 +446,7 @@ const haptic = ms => {
 function enableTouch() {
   if (document.body.classList.contains("touch")) return;
   document.body.classList.add("touch");
-  document.getElementById("againBtn").textContent = "play again";
+  document.getElementById("againBtn").textContent = "Play again";
   resize();
 }
 for (const [id, fn] of [["endBtn", gameOver], ["againBtn", newGame]]) {
@@ -479,7 +479,7 @@ function hitBlock(i) {
   if (Math.random() < PRIZE_CHANCE) {
     const types = ["wide", "points", "life"];
     prizes.push({ x: b.x, y: b.y, z: b.z, type: types[Math.floor(Math.random() * 3)], flash: 0, phase: 0, danger: 0 });
-    snd.prizeOut(); notify("prize!", "prize");
+    snd.prizeOut(); notify("Prize!", "prize");
   }
   spawnBlock();
 }
@@ -488,7 +488,7 @@ function catchPrize(p) {
   bat.flash = 1;
   if (p.type === "wide") {
     bat.wide = WIDE_TIME; bat.hw = BAT_HW_WIDE;     // refresh, never stacks
-    snd.wide(); notify("wide bat", "prize");
+    snd.wide(); notify("Wide bat", "prize");
   } else if (p.type === "points") {
     score += PTS_PRIZE; snd.points(); notify("+" + PTS_PRIZE, "prize");
   } else {
@@ -508,7 +508,7 @@ function step(dt) {
   if (keys.has("arrowdown") || keys.has("s")) my -= 1;
   if (bat.wide > 0) {
     bat.wide -= dt;
-    if (bat.wide <= 0) { bat.wide = 0; bat.hw = BAT_HW_NORMAL; snd.shrink(); notify("bat back to normal", "dim"); }
+    if (bat.wide <= 0) { bat.wide = 0; bat.hw = BAT_HW_NORMAL; snd.shrink(); notify("Bat back to normal", "dim"); }
   }
   if (demo) {
     padDX = padDY = 0;
@@ -545,7 +545,7 @@ function step(dt) {
         Math.abs(p.x - bat.x) <= bat.hw + PRIZE_HS && Math.abs(p.y - bat.y) <= bat.hw + PRIZE_HS) {
       p.dead = true; catchPrize(p);
     } else if (p.z + PRIZE_HS < 0) {
-      p.dead = true; snd.prizeMiss(); notify("prize lost", "dim");
+      p.dead = true; snd.prizeMiss(); notify("Prize lost", "dim");
     }
   }
   prizes = prizes.filter(p => !p.dead);
@@ -823,12 +823,12 @@ const statsEl = document.getElementById("stats");
 const hud2El = document.getElementById("hud2");
 let lastHud = "";
 function renderHud() {
-  let s = `score <b>${score}</b> &nbsp;·&nbsp; lives <b class="lives">${lives}</b> &nbsp;·&nbsp; best ${highScore}`;
+  let s = `Score <b>${score}</b> &nbsp;·&nbsp; Lives <b class="lives">${lives}</b> &nbsp;·&nbsp; Best ${highScore}`;
   if (revealed && !over) s += `<span class="revealed">REVEALED</span>`;
-  if (bat.wide > 0) s += ` &nbsp;·&nbsp; <span class="wide">wide bat ${Math.ceil(bat.wide)}s</span>`;
-  if (paused && !over) s += ` &nbsp;·&nbsp; paused`;
+  if (bat.wide > 0) s += ` &nbsp;·&nbsp; <span class="wide">Wide bat ${Math.ceil(bat.wide)}s</span>`;
+  if (paused && !over) s += ` &nbsp;·&nbsp; Paused`;
   if (s !== lastHud) { statsEl.innerHTML = s; lastHud = s; }
-  const s2 = `revealed best ${highScoreRevealed}`;
+  const s2 = `Revealed best ${highScoreRevealed}`;
   if (hud2El.textContent !== s2) hud2El.textContent = s2;
 }
 

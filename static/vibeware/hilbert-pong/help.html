@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hilbert Pong: what is it?</title>
+<title>Hilbert Pong: what is this?</title>
 <style>
   html { background: #fff; }
   body { max-width: 680px; margin: 0 auto; padding: 28px 20px 60px; color: #222; font: 16px/1.55 Georgia, "Times New Roman", serif; }
@@ -20,16 +20,16 @@
 </head>
 <body>
 
-<h1>Hilbert Pong: what is it?</h1>
+<h1>Hilbert Pong: what is this?</h1>
 <p class="lead">It's ordinary 3D pong, played inside a cube. The trick is how the cube is shown: it's scrambled onto a flat square in a fixed, structured way.</p>
 
 <figure>
   <canvas id="anim"></canvas>
-  <figcaption><button id="pause">pause</button></figcaption>
+  <figcaption><button id="pause">Pause</button></figcaption>
 </figure>
 <p>A <em>Hilbert curve</em> is a single path that visits every cell of a cube (or every pixel of a square) exactly once, always stepping to a neighbour. The game numbers the cube's cells along a 3D Hilbert curve and draws cell number <em>n</em> at pixel number <em>n</em> of a 2D one. More on <a href="https://en.wikipedia.org/wiki/Hilbert_curve" target="_blank" rel="noopener">Wikipedia</a>.</p>
 
-<a class="back" href="index.html">← back to the game</a>
+<a class="back" href="index.html">← Back to the game</a>
 <p class="src">Source code: <a href="https://github.com/dmishin/hilbert-pong">github.com/dmishin/hilbert-pong</a></p>
 
 <script>
@@ -234,7 +234,7 @@ function draw() {
 }
 
 const pauseBtn = document.getElementById("pause");
-function togglePause() { paused = !paused; pauseBtn.textContent = paused ? "play" : "pause"; }
+function togglePause() { paused = !paused; pauseBtn.textContent = paused ? "Play" : "Pause"; }
 pauseBtn.addEventListener("click", togglePause);
 addEventListener("keydown", e => { if (e.key === " ") { e.preventDefault(); togglePause(); } });
 
