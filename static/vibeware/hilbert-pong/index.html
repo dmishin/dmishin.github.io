@@ -181,13 +181,14 @@ function hilbert2inv(d) {
   return Y; // [px, py]
 }
 
-// voxel (x + 64*y + 4096*z)  ->  pixel (px + 512*py)
+// voxel (x + 64*y + 4096*z)  ->  pixel (px + 512*py); the image is flipped
+// vertically (py counted from the bottom), which felt more natural in play
 const MAP = new Uint32Array(N3 * N3 * N3);
 for (let z = 0; z < N3; z++)
   for (let y = 0; y < N3; y++)
     for (let x = 0; x < N3; x++) {
       const [px, py] = hilbert2inv(hilbert3(x, y, z));
-      MAP[x + N3 * y + N3 * N3 * z] = px + N2 * py;
+      MAP[x + N3 * y + N3 * N3 * z] = px + N2 * (N2 - 1 - py);
     }
 
 // ---------------------------------------------------------------------------
@@ -211,7 +212,9 @@ const BAT_PULSE_PERIOD = 1;             // seconds
 const BAT_PULSE_SIZE = 0.12;            // ± fraction of the bat's half-width (visual only)
 const BLOCK_BLUE   = [50, 70, 255];
 const BLOCK_GREEN  = [30, 210, 90];
-const PRIZE_COLOR  = [90, 255, 110];
+const PRIZE_DARK   = [10, 70, 20];      // prizes pulse from this dark green...
+const PRIZE_BRIGHT = [110, 255, 120];   // ...to this bright green
+const PRIZE_PULSE_FREQ = 1.2;           // Hz, before the near-exit speed-up
 const DANGER_COLOR = [255, 30, 20];
 const HALO_START = 0.55;         // halo brightness right next to a core
 const DANGER_DIST = 36;          // how far from the open face an aura starts to redden
@@ -504,9 +507,8 @@ function step(dt) {
   let mx = 0, my = 0;
   if (keys.has("arrowleft") || keys.has("a")) mx -= 1;
   if (keys.has("arrowright") || keys.has("d")) mx += 1;
-  // y is inverted (up moves the bat toward y = 0), which felt more natural in play
-  if (keys.has("arrowup") || keys.has("w")) my -= 1;
-  if (keys.has("arrowdown") || keys.has("s")) my += 1;
+  if (keys.has("arrowup") || keys.has("w")) my += 1;
+  if (keys.has("arrowdown") || keys.has("s")) my -= 1;
   if (bat.wide > 0) {
     bat.wide -= dt;
     if (bat.wide <= 0) { bat.wide = 0; bat.hw = BAT_HW_NORMAL; snd.shrink(); notify("Bat back to normal", "dim"); }
@@ -517,7 +519,7 @@ function step(dt) {
     mx = my = 0;
   }
   const sens = padSens();
-  const px = padDX * sens, py = padDY * sens;            // inverted y, same as the keys
+  const px = padDX * sens, py = -padDY * sens;           // screen y grows downward
   padDX = padDY = 0;
   const wantX = bat.x + mx * BAT_SPEED * dt + px, wantY = bat.y + my * BAT_SPEED * dt + py;
   bat.x = clamp(wantX, bat.hw, N3 - bat.hw);
@@ -540,7 +542,7 @@ function step(dt) {
   for (const p of prizes) {
     const prevFront = p.z - PRIZE_HS;
     p.z -= PRIZE_SPEED * speedMul * dt;
-    updateAura(p, PRIZE_HS, true, 0.6, dt);
+    updateAura(p, PRIZE_HS, true, PRIZE_PULSE_FREQ, dt);
     const front = p.z - PRIZE_HS;
     if (prevFront >= BAT_T && front < BAT_T &&
         Math.abs(p.x - bat.x) <= bat.hw + PRIZE_HS && Math.abs(p.y - bat.y) <= bat.hw + PRIZE_HS) {
@@ -683,6 +685,8 @@ function splatBall(cx, cy, cz, r, halo, coreColor, haloColor, haloGain) {
 
 const blockColor = b => lerpColor(BLOCK_BLUE, BLOCK_GREEN, 0.5 + 0.5 * Math.sin(2 * Math.PI * clock / BLOCK_PULSE_PERIOD + b.phase0));
 const blockFade = b => Math.min(1, b.age / 0.5);
+// prize core: dark green -> bright green, in step with its aura pulse
+const prizeColor = p => lerpColor(PRIZE_DARK, PRIZE_BRIGHT, 0.5 + 0.5 * Math.sin(p.phase));
 const batGain = () => 1 + 1.3 * bat.flash;
 // visual-only pulse: size and colour; collisions keep using bat.hw
 const batPulse = () => 0.5 + 0.5 * Math.sin(2 * Math.PI * clock / BAT_PULSE_PERIOD);
@@ -702,8 +706,8 @@ function renderScreen() {
   }
 
   for (const p of prizes) {
-    const { gain, color } = auraLook(p, PRIZE_COLOR, 0.35);
-    splatBox(p.x, p.y, p.z, PRIZE_HS, PRIZE_HS, PRIZE_HS, PRIZE_HALO, PRIZE_COLOR, 1, color, gain);
+    const core = prizeColor(p), { gain, color } = auraLook(p, core, 0.85);
+    splatBox(p.x, p.y, p.z, PRIZE_HS, PRIZE_HS, PRIZE_HS, PRIZE_HALO, core, 1, color, gain);
   }
 
   if (!over && ball.hidden <= 0) {
@@ -783,13 +787,13 @@ function renderReveal() {
   }
 
   for (const p of prizes) {
-    const { gain, color } = auraLook(p, PRIZE_COLOR, 0.35);
+    const core = prizeColor(p), { gain, color } = auraLook(p, core, 0.85);
     items.push({ depth: proj(p.x, p.y, p.z)[3], draw: () => {
       const [x, y, f] = proj(p.x, p.y, p.z);
       const g = c.createRadialGradient(x, y, 0, x, y, (PRIZE_HS + PRIZE_HALO) * f);
       g.addColorStop(0, rgba(color, Math.min(1, 0.35 * gain))); g.addColorStop(1, rgba(color, 0));
       c.fillStyle = g; c.beginPath(); c.arc(x, y, (PRIZE_HS + PRIZE_HALO) * f, 0, Math.PI * 2); c.fill();
-      drawCube(p.x, p.y, p.z, PRIZE_HS, PRIZE_COLOR, 0.35, 1);
+      drawCube(p.x, p.y, p.z, PRIZE_HS, core, 0.35, 1);
     }});
   }
 
