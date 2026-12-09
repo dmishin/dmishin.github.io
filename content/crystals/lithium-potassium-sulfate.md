@@ -14,14 +14,15 @@ Formula: \ce{KLiSO4}
 * **Crystal system**: hexagonal! The rarest crystal system in my collection.
 * **Crystal shape**: straight faceted hexagonal prism.
 * **Color**: colorless.
-* **Stability on air**: stable (anhydrous)
+* **Stability in air**: stable (anhydrous)
+
 ## Preparation
 
 Double salt can be prepared by dissolving individual sulfates in water and crystallizing the solution:
 
 \ce{K2SO4 + Li2SO4 = 2KLiSO4}
 
-However, the double salt does not crystallize from a stoichiometric solution, containing equal amounts of both ions. According to [the literature](https://doi.org/10.1063/1.4977190), double salt crystallizes at room temperature, when \ce{K2SO4} : \ce{Li2SO4} mass ratio lies between 0.05 and 0.4. This corresponds to molar ratio range from 0.03 to 0.43. Thus, more than twofold excess of \ce{Li2SO4} must be present in the solution in order to crystallize the double salt.
+However, the double salt does not crystallize from a stoichiometric solution containing equal amounts of both ions. According to [the literature](https://doi.org/10.1063/1.4977190), double salt crystallizes at room temperature, when \ce{K2SO4} : \ce{Li2SO4} mass ratio lies between 0.05 and 0.4. This corresponds to molar ratio range from 0.03 to 0.43. Thus, more than twofold excess of \ce{Li2SO4} must be present in the solution in order to crystallize the double salt.
 
 ## Growing
 

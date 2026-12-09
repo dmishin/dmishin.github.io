@@ -3,27 +3,28 @@ title: Urea Citrate
 tags: urea,organic,cocrystal
 date: 2019-10-19
 ---
-Cocrystal of urea and citric acid in 1:1 molar ration. Tentative formula: \ce{CO(NH2)2*C3H4(OH)(COOH)3} (can contain unknown amount of water).
+Cocrystal of urea and citric acid in 1:1 molar ratio. Tentative formula: \ce{CO(NH2)2*C3H4(OH)(COOH)3} (can contain unknown amount of water).
 [![Urea Citrate](/crystals/images/urea-citrate-11/dsc01634.jpg?size=640:)](/crystals/images/urea-citrate-11/dsc01634.jpg)
 
 <!--more-->
 
 
 ## Properties
-* **Crystal system**: I have no information. From the crystal shape, I can suppose that it is orthorombic.
+* **Crystal system**: I have no information. Judging from the crystal shape, I suppose it is orthorhombic.
 * **Crystal shape**: columnar aggregates, sticks.
-* **Stability on air**: stable.
+* **Stability in air**: stable.
+
 ## Preparation
 
-Dissolve urea (\ce{CO(NH2)2}) and citric acid (\ce{C3H4(OH)(COOH)3*H2O}) in 1:1 molar ration in water with mild heating. Mass of water should be a bit less than total mass of the compounds. Then let the solution cool. If is it not crystallizing, evaporate small drop of the solution on a glass, then use formed crystals as seeds.
+Dissolve urea (\ce{CO(NH2)2}) and citric acid (\ce{C3H4(OH)(COOH)3*H2O}) in 1:1 molar ratio in water with mild heating. Mass of water should be a bit less than total mass of the compounds. Then let the solution cool. If it does not crystallize, evaporate a small drop of the solution on a glass, then use formed crystals as seeds.
 
 ## Growing
 
-Fast growing produces white amorphous mass of small needles. To grow bigger, translucent crystals of defined shape, evaporation must be extremely slow (months).
+Fast growing produces white amorphous mass of small needles. To grow bigger translucent crystals of defined shape, evaporation must be extremely slow (months).
 
 Recrystallize the compound once before growing, this also improves quality of crystals.
 
-Solubility: I have no exact informatio, somewhere between 50 and 100 g per 100ml.
+Solubility: I have no exact information, somewhere between 50 and 100 g per 100 mL.
 
 ## Safety
 This compound is generally safe.

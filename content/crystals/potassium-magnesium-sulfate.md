@@ -10,12 +10,12 @@ Formula: \ce{K2Mg(SO4)2*6H2O}
 
 
 ## Properties
-**Crystal system**: monoclinic
+* **Crystal system**: monoclinic
 
-**Stability on air**: stable. No signs of dehydration after months.
+* **Stability in air**: stable. No signs of dehydration after months.
 
 ## Preparation
-Dissolve equimolar amounts of potassium sulfate \ce{K2SO4} (a common fertilizer) and magnesium sulfate \ce{MnSO4*7H2O} in water, then crystallize.
+Dissolve equimolar amounts of potassium sulfate \ce{K2SO4} (a common fertilizer) and magnesium sulfate \ce{MgSO4*7H2O} in water, then crystallize.
 
 ## Growing
 

@@ -7,13 +7,13 @@ Formula: \ce{K5Na[Fe(C2O4)3]2}
 
 [![Sodium potassium tris-oxalato ferrate](/crystals/images/sodium-potassium-trioxalatoferrate/dsc03087.jpg?size=640:)](/crystals/images/sodium-potassium-trioxalatoferrate/dsc03087.jpg)
 
-One of the most interesting crystals: a double salt of sodium, potassium and ferrioxalate ion that have deep green color, highly symmetric shape and great stability upon exposure to air. Unfortunately, I was not able to prepare aluminium analog: \ce{Na} and \ce{K} alumooxalates just crystallized separtely.
+One of the most interesting crystals: a double salt of sodium, potassium and ferrioxalate ion that has a deep green color, highly symmetric shape and great stability upon exposure to air. Unfortunately, I was not able to prepare aluminum analog: \ce{Na} and \ce{K} alumooxalates just crystallized separately.
 
 See also:
 
-* [Potassium tris(oxalato) ferrate (III)](potassium-trioxalato-ferrate.md): pure \ce{K} salt
-* [Sodium tris(oxalato) ferrate (III)](sodium-trioxalatoferrate.md): pure \ce{Na} salt
-* [Sodium tris(oxalato) aluminate](potassium-trioxalato-aluminate.md): \ce{Al} analog
+* [Potassium tris(oxalato) ferrate(III)](potassium-trioxalato-ferrate.md): pure \ce{K} salt
+* [Sodium tris(oxalato) ferrate(III)](sodium-trioxalatoferrate.md): pure \ce{Na} salt
+* [Potassium tris(oxalato) aluminate](potassium-trioxalato-aluminate.md): \ce{Al} analog
 
 <!--more-->
 
@@ -22,15 +22,15 @@ See also:
 * **Crystal system**: isometric (cubic)
 * **Crystal shape**: octahedrons
 * **Color**: deep green
-* **Stability on air**: stable, but sensitive to light.
+* **Stability in air**: stable, but sensitive to light.
 
 Green color of this compound is very deep, making large crystals appear almost black.
 
-Crystals are apparently anhydrous and thus stable upon exposure to air. However, they are slightly light-sensitive. At first I did not notice it, but after a month on my table upper surface of some smaller crystals (that were extracted first) started showing signs of deterioration.
+Crystals are apparently anhydrous and thus stable upon exposure to air. However, they are slightly light-sensitive. At first I did not notice it, but after a month on my table, the upper surface of some smaller crystals (that were extracted first) started showing signs of deterioration.
 
 ## Preparation
 
-To prepare it, I prepared individual ferrioxalates of [potassium](potassium-trioxalato-ferrate.md): \ce{K3[Fe(C2O4)3]*3H2O} and [sodium](sodium-trioxalatoferrate.md): \ce{Na3[Fe(C2O4)3]*5H2O}, mixed them in 2:1 molar ratio then dissolved the mixture in a minimal amount of warm water. Upon crystallization of the solution, octahedral crystals of the double salt precipitate.
+To make it, I prepared individual ferrioxalates of [potassium](potassium-trioxalato-ferrate.md): \ce{K3[Fe(C2O4)3]*3H2O} and [sodium](sodium-trioxalatoferrate.md): \ce{Na3[Fe(C2O4)3]*5H2O}, mixed them in 2:1 molar ratio then dissolved the mixture in a minimal amount of warm water. Upon crystallization of the solution, octahedral crystals of the double salt precipitate.
 
 According to the literature (see References section), the formula of this compound is:
 
@@ -45,7 +45,7 @@ This has 2 consequences:
 
 ## Growing
 
-I used slow evaporation method to grow these crystals. Growing time of the biggest crystal is slightly more than one months, its weight is 35 grams.
+I used the slow evaporation method to grow these crystals. The growing time of the biggest crystal was slightly more than one month; it weighs 35 grams.
 
 Upon evaporation, growth gradually slows down because concentration of potassium ions decreases. To cope with this problem, I was adding small portions of saturated solution of \ce{K} salt from time to time. However, doing so requires caution, since adding too much fresh solution could dissolve growing crystals.
 
@@ -71,8 +71,8 @@ All oxalates are moderately toxic.
 
 ## References
 
-[Crystal structure of potassium sodium Λ-tris(oxalato)ferrate(III), \ce{K2.5Na0.5Fe(C2O4)3}](https://www.researchgate.net/publication/260658650_Crystal_structure_of_potassium_sodium_D-trisoxalatoferrateIII_K25Na05FeC2O43) DOI: 10.1524/zkri.1997.212.1.56
+* [Crystal structure of potassium sodium Λ-tris(oxalato)ferrate(III), \ce{K2.5Na0.5Fe(C2O4)3}](https://www.researchgate.net/publication/260658650_Crystal_structure_of_potassium_sodium_D-trisoxalatoferrateIII_K25Na05FeC2O43) DOI: 10.1524/zkri.1997.212.1.56
 
-S. Henneick, R. Wartchow, Crystal structure of potassium sodium D - tris(oxalato)ferrate(III), \ce{K2.5Na0.5Fe(C2O4)3} , Z. Kristallogr 212 (1997) 56
+* S. Henneick, R. Wartchow, Crystal structure of potassium sodium D - tris(oxalato)ferrate(III), \ce{K2.5Na0.5Fe(C2O4)3} , Z. Kristallogr 212 (1997) 56
 
 * R. Wartchow, Crystal structure of potassium sodium K - tris(oxalato)ferrate(III), \ce{K2.5Na0.5Fe(C2O4)3} , Z. Kristallogr 212 (1997) 57

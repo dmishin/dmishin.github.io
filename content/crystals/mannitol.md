@@ -15,27 +15,27 @@ Mannitol is a sugar alcohol, chemically similar to [xylitol](xylitol.md) and [er
 ## Properties
 * **Crystal shape**: elongated sticks, each stick is often a columnar aggregate of multiple crystals
 * **Color**: colorless
-* **Stability on air**: stable
+* **Stability in air**: stable
 
-Sticks of mannitol are hard but brittle; they make glassy sound when hit.
+Sticks of mannitol are hard but brittle; they make a glassy sound when hit.
 [![Mannitol](/crystals/images/mannitol/mannitol-all-end.jpg?size=640:)](/crystals/images/mannitol/mannitol-all-end.jpg)
 
 ## Obtaining
-Solution of mannitol and sodium chloride can be bought in drugstores.
+A solution of mannitol and sodium chloride is sold in drugstores.
 
 ## Growing
 The easiest method to grow mannitol sticks is growing from *slightly* supersaturated solution:
 
-* Prepare saturated solution of mannitol at room temperature. Its solubility at room temperature is 21.6g/100ml
-* Heat the solution and dissolve few additional grams of mannitol per 100ml of solution.
+* Prepare saturated solution of mannitol at room temperature. Its solubility at room temperature is 21.6 g/100 mL
+* Heat the solution and dissolve a few additional grams of mannitol per 100 mL of solution.
 * Let the solution cool down to the room temperature. Supersaturated solution is ready.
-* Now put a seed in it, cover the growing container and let it grow. When growth stopped, repeat previous steps, storing the crystal in a small container with solution.
+* Now put a seed in it, cover the growing container and let it grow. When growth stops, repeat previous steps, storing the crystal in a small container with solution.
 
-Such slightly supersaturated solution does not nucleate spontaneously and provides good growing speed, more than 5mm per days. Most my specimens on the photo below were grown in less than 2 weeks.
+Such slightly supersaturated solution does not nucleate spontaneously and provides good growing speed, more than 5 mm per day. Most of my specimens in the photos below were grown in less than 2 weeks.
 [![Mannitol](/crystals/images/mannitol/mannitol-all-size.jpg?size=640:)](/crystals/images/mannitol/mannitol-all-size.jpg)
 
 ## Safety
-Mannitol is not toxic, but have laxative effect if consumed in large amounts.
+Mannitol is not toxic, but has a laxative effect if consumed in large amounts.
 
 ## More photos
 [![Mannitol](/crystals/images/mannitol/mannitol-small-end.jpg?size=640:)](/crystals/images/mannitol/mannitol-small-end.jpg)

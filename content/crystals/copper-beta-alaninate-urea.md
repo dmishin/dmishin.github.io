@@ -10,7 +10,7 @@ Formula: \ce{Cu(C3H6NO2)2*?CON2H4}
 * **Crystal system**:
 * **Crystal shape**:
 * **Color**:
-* **Stability on air**:
+* **Stability in air**:
 
 ## Preparation
 

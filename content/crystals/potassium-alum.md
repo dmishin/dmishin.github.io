@@ -12,24 +12,24 @@ Iconic compound for crystal growing.
 ## Properties
 * **Crystal system**: [isometric](https://en.wikipedia.org/wiki/Cubic_crystal_system) (cubic)
 * **Crystal shape**: octahedrons
-* **Stability on air**: stable
+* **Stability in air**: stable
 
 ## Preparation
-This compound usually available in chemical shops, but can be prepared too.
+This compound is usually available in chemical shops, but can be prepared too.
 Since it has relatively low solubility, it will readily crystallize from any solution, containing enough of \ce{K^+, Al^(3+), SO4^(2-)} ions.
 
 Some possible ways are:
 
 * Dissolve Al in sulfuric acid, producing \ce{Al2(SO4)3}. Reaction is very slow due to protective film on aluminum. Then add \ce{K2SO4} and crystallize.
-* Dissolve Al in \ce{KOH} (warning: reaction very intensive, can start boiling), getting potassium aluminate: <br/>
-\ce{Al + KOH + 3H2O -> K[Al(OH)4] + 3H2(g)}. <br/>
+* Dissolve Al in \ce{KOH} (warning: the reaction is very vigorous and can start boiling), getting potassium aluminate: <br/>
+\ce{Al + KOH + 3H2O -> K[Al(OH)4] + 1.5H2(g)}. <br/>
 Then add sulfuric acid:<br/>
-\ce{K[Al(OH)4] + 2H2SO4 -> KAl(SO4)2 + 2H2O}
+\ce{K[Al(OH)4] + 2H2SO4 -> KAl(SO4)2 + 4H2O}
 
 
 ## Growing
 
-I used the simplest, traditional growing method: slow evaporation.'
+I used the simplest, traditional growing method: slow evaporation.
 
 Prepare a glass of saturated solution, make a small seed crystal and suspend the seed on a thin thread (very fine synthetic fiber, almost invisible).
 
@@ -60,4 +60,4 @@ This compound is safe.
 
 
 ## References
-* [My blog](http://dmishin.blogspot.ru/2015/03/crystal-growing-potassium-alum.html)
+* [My blog](http://dmishin.blogspot.com/2015/03/crystal-growing-potassium-alum.html)

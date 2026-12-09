@@ -13,20 +13,20 @@ Formula: \ce{Li2SO4*H2O}
 * **Crystal system**: monoclinic
 * **Crystal shape**: flat, tabular prisms with elongated hexagonal base and slant sides.
 * **Color**: colorless
-* **Stability on air**: stable
+* **Stability in air**: stable
 
 [![Lithium sulfate](/crystals/images/lithium-sulfate/dsc04333.jpg?size=640:)](/crystals/images/lithium-sulfate/dsc04333.jpg)
 
 ## Preparation
 I prepared it by reaction of lithium hydroxide and dilute sulfuric acid:
 
-\ce{2LiOH + H2SO4 = Li2SO4 + H2O}
+\ce{2LiOH + H2SO4 = Li2SO4 + 2H2O}
 
 ## Growing
 
-As always, I used slow evaporation method to grow the crystals. Growing was complicated by very strong tendency of lithium sulfate solution to creep.
+As always, I used the slow evaporation method to grow the crystals. Growing was complicated by the very strong tendency of the lithium sulfate solution to creep.
 
-It seems that pH affects crystal morphology: alcaline pH produces very thin plates, while from acidic solutions thicker plates grow.
+It seems that pH affects crystal morphology: alkaline pH produces very thin plates, while from acidic solutions thicker plates grow.
 
 ## Safety
 Lithium has low acute toxicity, but consumption of it must be avoided.

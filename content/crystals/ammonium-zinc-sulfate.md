@@ -12,23 +12,23 @@ Extremely shiny, extremely transparent: one of the best candidates for crystal g
 ## Properties
 
 * **Crystal system**: monoclinic
-* **Stability on air**: stable. After many months, crystals showing no signs of dehydration.
+* **Stability in air**: stable. After many months, the crystals show no signs of dehydration.
 
 ## Preparation
 
-Prepare compound by dissolving equimolar amounts of zinc sulfate (\ce{ZnSO4*7H2O}) and ammonium sulfate (\ce{(NH4)2SO4}) in water. It is less soluble than its constituents, so it will crystallize when hot satrated solutions are mixed.
+Prepare the compound by dissolving equimolar amounts of zinc sulfate (\ce{ZnSO4*7H2O}) and ammonium sulfate (\ce{(NH4)2SO4}) in water. It is less soluble than its constituents, so it will crystallize when hot saturated solutions are mixed.
 
-Zinc sulfate can be prepared by dissolving in sulfuric acid metallic zinc:
+Zinc sulfate can be prepared by dissolving metallic zinc in sulfuric acid:
 
 \ce{Zn + H2SO4 -> ZnSO4 + H2(g)}
 
-or, preferably, zinc oxide (\ce{ZnO}), used as white pigment:
+or, preferably, zinc oxide (\ce{ZnO}), used as a white pigment:
 
 \ce{ZnO + H2SO4 -> ZnSO4 + H2O}
 
 The second reaction is preferable, because it does not produce gas.
 
-Ammonium sulfate is sometimes sold as fertilizer. It can be prepared by mixing ammonia solution with sulfuric acid (warning: reaction is very exoteric and can start boiling, irritating fumes of ammonia are produced when reaction is not yet complete):
+Ammonium sulfate is sometimes sold as fertilizer. It can be prepared by mixing ammonia solution with sulfuric acid (warning: reaction is very exothermic and can start boiling, irritating fumes of ammonia are produced when reaction is not yet complete):
 
 \ce{2NH3 + H2SO4 -> (NH4)2SO4}
 
@@ -36,15 +36,15 @@ Ammonium sulfate is sometimes sold as fertilizer. It can be prepared by mixing a
 
 There is a secret in making extremely clear crystals.
 
-After preparing the solution, add small amount of baking soda \ce{NaHCO3} to it. I used 1g of soda per 100ml of saturated solution. Stir the solution; soon, reaction starts that produces gas (\ce{CO2}) and some white sediment (\ce{ZnCO3}).
+After preparing the solution, add a small amount of baking soda \ce{NaHCO3} to it. I used 1 g of baking soda per 100 mL of saturated solution. Stir the solution; soon, a reaction starts that produces gas (\ce{CO2}) and some white sediment (\ce{ZnCO3}).
 
 Let the solution stay undisturbed for a day (it is needed for completing reaction and forming sediment), filter it and use for growing.
 
-Crystals, grown from such solution, would be brilliantly clear.
+Crystals grown from such a solution are brilliantly clear.
 
 ## Safety
 
-Despite zinc is important for health, in large amounts zinc compounds are moderately toxic.
+Although zinc is important for health, zinc compounds are moderately toxic in large amounts.
 
 ## More photos
 

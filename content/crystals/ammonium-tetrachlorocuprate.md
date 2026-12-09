@@ -13,11 +13,12 @@ Blue crystals, obtained when ammonium chloride \ce{NH4Cl} is crystallized togeth
 <!--more-->
 
 ## Properties
-* **Crystal shape**: distorted rhombododecahedrons, octahedrons
+* **Crystal shape**: distorted rhombic dodecahedra, octahedrons
 * **Color**: greenish-blue, teal. Less blue than [copper sulfate](copper-sulfate.md)
-* **Stability on air**: stable
+* **Stability in air**: stable
+
 ## Preparation
-To prepare ammonium tetrachlorocuprate, dissolve ammonium and copper chlorides in water, in 2:1 molar ration, then crystallize the solution. Reaction equation is:
+To prepare ammonium tetrachlorocuprate, dissolve ammonium and copper chlorides in water, in 2:1 molar ratio, then crystallize the solution. The reaction equation is:
 
 \ce{2NH4Cl + CuCl2 = (NH4)2[CuCl4]}
 

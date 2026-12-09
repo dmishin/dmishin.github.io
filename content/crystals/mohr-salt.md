@@ -8,21 +8,22 @@ Formula: \ce{(NH4)2Fe(SO4)2*6H2O}
 
 <!--more-->
 
-Double sulfate of divalent iron and ammonium. Naturally occuring, it is known as mineral [mohrite]().
+Double sulfate of divalent iron and ammonium. Naturally occurring, it is known as the mineral [mohrite](http://www.mindat.org/min-2742.html).
 
 ## Properties
-* **Crystal system**: monoclynic
-* **Crystal shape**: from pure solution, flat tabular crystals are growing. If solution is conpaminated with \ce{Fe^(3+)} ions, then crystals becoming more elongated.
+* **Crystal system**: monoclinic
+* **Crystal shape**: from pure solution, flat tabular crystals are growing. If the solution is contaminated with \ce{Fe^(3+)} ions, the crystals become more elongated.
 * **Color**: green
-* **Stability on air**: stable, a rare example of stable Iron (II) compound.
+* **Stability in air**: stable, a rare example of a stable iron(II) compound.
+
 ## Preparation
-Dissolve equimolar amounts of ammonium sulfate (\ce{(NH4)2SO4}) and iron (II) sulfate (\ce{FeSO4*7H2O}) in water with small amount of sulfuric acid, then crystallize. 
+Dissolve equimolar amounts of ammonium sulfate (\ce{(NH4)2SO4}) and iron(II) sulfate (\ce{FeSO4*7H2O}) in water with small amount of sulfuric acid, then crystallize. 
 
 ## Growing
-I used regular evaporation method. On air, solution is prone to slow oxidation, addition of small amount of sulfuric acid suppresses it.
+I used the regular evaporation method. In air, the solution slowly oxidizes; adding a small amount of sulfuric acid suppresses it.
 
 ## Safety
-The compound is generally safe, though can ittirate skin.
+The compound is generally safe, though can irritate the skin.
 
 ## More photos
 [![Mohr's salt](/crystals/images/mohr-salt/big-ones-rcolor-dsc00864.jpg?size=640:)](/crystals/images/mohr-salt/big-ones-rcolor-dsc00864.jpg)

@@ -1,14 +1,14 @@
 ---
 date: 2019-10-19
 ---
-#Cellular automata collider
+# Cellular automata collider
 
-Spaceship in the Single Rotation rule and similar reversible cellular automata often have very long periods,
+Spaceships in the Single Rotation rule and similar reversible cellular automata often have very long periods,
 making manual enumeration of all possible interactions problematic.
 
 I made a "collider" script that automatically enumerates all possible interactions of 2 patterns.
 
-Here are some results of colliding 5 lightest spaceships (A..F) with simple patterns:
+Here are some results of colliding the 6 lightest spaceships (A–F) with simple patterns:
 
 **Single cell**
 

@@ -12,22 +12,23 @@ One of the common sugar substitutes.
 ## Properties
 * **Crystal system**: tetragonal
 * **Crystal shape**: flat rectangular prism with multiple facets on ends
-* **Color**: transparent
-* **Stability on air**: stable
+* **Color**: colorless
+* **Stability in air**: stable
 [![Erythritol](/crystals/images/erythritol/all-sizedsc02707.jpg?size=640:)](/crystals/images/erythritol/all-sizedsc02707.jpg)
 
 ### Birefringence
-In some direciotns, erythritol crystals display well visible [birefringence](https://en.wikipedia.org/wiki/Birefringence).
+In some directions, erythritol crystals display clearly visible [birefringence](https://en.wikipedia.org/wiki/Birefringence).
 [![Erythritol](/crystals/images/erythritol/biref-2-dsc02748.jpg?size=640:)](/crystals/images/erythritol/biref-2-dsc02748.jpg)
 [![Erythritol](/crystals/images/erythritol/biref-1-dsc02751.jpg?size=640:)](/crystals/images/erythritol/biref-1-dsc02751.jpg)
 
 ## Obtaining
-Erythritol can be found as main component in many sugar substitute compositions. Because it is less sweet than sucrose, it is often mixed with more potent sweeteners, such as sucralose.
+Erythritol can be found as the main component in many sugar substitute compositions. Because it is less sweet than sucrose, it is often mixed with more potent sweeteners, such as sucralose.
+
 ## Growing
-This compound grows really well. I used slow evaporation method to grow my specimens, growth time is around one month. Solubility at room temperature is around 60..65 g / 100ml.
+This compound grows really well. I used the slow evaporation method to grow my specimens, growth time is around one month. Solubility at room temperature is around 60–65 g / 100 mL.
 
 ## Safety
-The compounds is safe to consume in reasonable amounts
+The compound is safe to consume in reasonable amounts.
 [![Erythritol](/crystals/images/erythritol/hand-dsc02725.jpg?size=640:)](/crystals/images/erythritol/hand-dsc02725.jpg)
 
 ## More photos

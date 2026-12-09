@@ -15,7 +15,7 @@ Bromine analog of [Potassium bis(sulfamato) chlorocuprate](potassium-sulfamato-c
 ## Properties
 * **Crystal shape**: thick rectangular tablets
 * **Color**: very dark green, almost indistinguishable from black
-* **Stability on air**: stable
+* **Stability in air**: stable
 
 ## Preparation
 
@@ -25,7 +25,7 @@ Prepare solution, containing potassium bromide \ce{KBr} and copper sulfamate \ce
 
 ## Growing
 
-Not the easiest material for growing. Has higher solubility compared to the chloride analog, and is more prone to forming parasite crystals. Moreover, solution has very dark color, making it impossible to control growth visually without extracting the crystal.
+Not the easiest material for growing. It has a higher solubility than the chloride analog, and is more prone to forming parasitic crystals. Moreover, solution has very dark color, making it impossible to control growth visually without extracting the crystal.
 
 ## Safety
 
@@ -43,4 +43,4 @@ When powdered, green coloration is observable:
 
 ## References
 
-* [Préparation et étude par spectrométrie infrarouge de bis(sulfamato) halogénocuprate (II): \ce{M2[Cu(NH2SO3)X2}](X = Cl ou Br et M = K ou NH4)](https://www.sciencedirect.com/science/article/abs/pii/0584853976801730)
+* [Préparation et étude par spectrométrie infrarouge de bis(sulfamato) halogénocuprate (II): \ce{M2[Cu(NH2SO3)2X2]} (X = Cl ou Br et M = K ou NH4)](https://www.sciencedirect.com/science/article/abs/pii/0584853976801730)

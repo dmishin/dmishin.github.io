@@ -12,13 +12,13 @@ Formula: \ce{Ba(NO3)2}
 ## Properties
 
 * **Crystal system**: isometric
-* **Crystal shape**: truncated tetrahedorns, cubes, octahedrons
+* **Crystal shape**: truncated tetrahedrons, cubes, octahedrons
 * **Color**: colorless
-* **Stability on air**: very stable, crystals are anhydrous
+* **Stability in air**: very stable, crystals are anhydrous
 
 ## Growing
 
-As always, I used slow evaporation method to grow these crystals. Solubility of barium nitrate is merely 10.5g/100ml, quite low value for a nitrate.
+As always, I used the slow evaporation method to grow these crystals. Solubility of barium nitrate is merely 10.5 g/100 mL, a quite low value for a nitrate.
 
 ## Safety
 

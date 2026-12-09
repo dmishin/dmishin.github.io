@@ -19,10 +19,11 @@ Similar compounds:
 ## Properties
 * **Color**: dark blue, almost black
 * **Crystal shape**: tabular, flat
-* **Stability on air**: stable
+* **Stability in air**: stable
+
 ## Preparation
 
-Preparation is essentially the same as of the [potassium analog](potassium-sulfamato-chloro-cuprate.md), with potassium replaced by ammonium. However, there is a complication: a solution containing stoichiometric mixture of \ce{[NH4]^(+)}, \ce{Cu^(2+)}, \ce{Cl^(-)}, \ce{NH2SO3^(-)} ions does not produce the desired compound upon crystallization. Instead, light blue crystals of [ammonium tetrachlorocuprate](ammonium-tetrachlorocuprate.md) appear. This can be solved by adding excess of copper sulfamate.
+Preparation is essentially the same as of the [potassium analog](potassium-sulfamato-chloro-cuprate.md), with potassium replaced by ammonium. However, there is a complication: a solution containing stoichiometric mixture of \ce{[NH4]^(+)}, \ce{Cu^(2+)}, \ce{Cl^(-)}, \ce{NH2SO3^(-)} ions does not produce the desired compound upon crystallization. Instead, light blue crystals of [ammonium tetrachlorocuprate](ammonium-tetrachlorocuprate.md) appear. This can be solved by adding an excess of copper sulfamate.
 
 ## Safety
 
@@ -38,4 +39,4 @@ All copper compounds are moderately toxic.
 
 ## References
 
-* [Préparation et étude par spectrométrie infrarouge de bis(sulfamato) halogénocuprate (II): \ce{M2[Cu(NH2SO3)X2}](X = Cl ou Br et M = K ou NH4)](https://www.sciencedirect.com/science/article/abs/pii/0584853976801730)
+* [Préparation et étude par spectrométrie infrarouge de bis(sulfamato) halogénocuprate (II): \ce{M2[Cu(NH2SO3)2X2]} (X = Cl ou Br et M = K ou NH4)](https://www.sciencedirect.com/science/article/abs/pii/0584853976801730)

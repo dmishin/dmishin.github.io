@@ -7,16 +7,16 @@ Formula: \ce{2C6H12O6*NaBr*H2O}
 
 [![Glucose Sodium Bromide](/crystals/images/glucose-sodium-bromide/dsc03153.jpg?size=640:)](/crystals/images/glucose-sodium-bromide/dsc03153.jpg)
 
-Crystalline adduct (cocrystal) of carbohydrate [glucose](https://en.wikipedia.org/wiki/Glucose) with sodium bromide.
+A crystalline adduct (cocrystal) of [glucose](https://en.wikipedia.org/wiki/Glucose) with sodium bromide.
 
 <!--more-->
 
 ## Properties
 
-* **Crystal system**:trigonal
-* **Crystal shape**:cube, stretched along main diagonal
+* **Crystal system**: trigonal
+* **Crystal shape**: cube, stretched along main diagonal
 * **Color**: colorless
-* **Stability on air**: stable
+* **Stability in air**: stable
 
 ## Preparation
 
@@ -24,13 +24,13 @@ Dissolve glucose and sodium bromide in warm water in 2:1 molar ratio, then cryst
 
 ## Growing
 
-The compound grows much worse than its [chloride analog](glucose-sodium-chloride.md), it is much more prone to formation of small parasitic crystals. Solubility, according to my measurements, is around 130g/100ml.
+The compound grows much worse than its [chloride analog](glucose-sodium-chloride.md), it is much more prone to the formation of small parasitic crystals. Solubility, according to my measurements, is around 130 g/100 mL.
 
-To grow it, I used slow evaporation method, limiting evaporation speed with cover. Growth time is 1 month.
+To grow it, I used the slow evaporation method, limiting evaporation speed with a cover. Growth time is 1 month.
 
 ## Safety
 
-Bromide is slightly toxic, avoid consumption of it.
+Bromides are slightly toxic; avoid consuming it.
 
 ## More photos
 

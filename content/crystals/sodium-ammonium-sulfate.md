@@ -16,14 +16,18 @@ Artificial analog of the mineral [lecontite](https://www.mindat.org/min-2364.htm
 * **Crystal system**: orthorhombic
 * **Crystal shape**: compact 
 * **Color**: colorless
-* **Stability on air**: stable
+* **Stability in air**: stable
+
 ## Preparation
 Mix equimolar amounts of sodium sulfate \ce{Na2SO4} and ammonium sulfate \ce{(NH4)2SO4}, dissolve them in water and crystallize.
-Sometimes it is used as fertilizer and can be purchased ready.
+It is sometimes used as a fertilizer and can be purchased ready-made.
+
 ## Growing
-Grows fast, but easily forms opaque inclusions. Probably, these inclusions are caused by room temerature changes.
+Grows fast, but easily forms opaque inclusions. Probably, these inclusions are caused by room temperature changes.
+
 ## Safety
 Safe.
+
 ## More photos
 [![Sodium ammonium sulfate](/crystals/images/sodium-ammonium-sulfate/dsc03699.jpg?size=640:)](/crystals/images/sodium-ammonium-sulfate/dsc03699.jpg)
 
