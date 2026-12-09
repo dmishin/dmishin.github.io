@@ -102,7 +102,7 @@
 <div id="over" class="panel"><div class="box">
   <h1>GAME OVER</h1>
   <div>Score</div><div class="big" id="finalScore">0</div>
-  <div class="revealedNote" id="revealedNote">You used reveal: this game counts as revealed</div>
+  <div class="revealedNote" id="revealedNote">Reveal used in the game!</div>
   <div style="margin-top:14px">High score <b id="finalBest">0</b></div>
   <div class="small">Revealed <span id="finalBestRevealed">0</span></div>
   <div class="new" id="newBest">New high score!</div>
@@ -504,8 +504,9 @@ function step(dt) {
   let mx = 0, my = 0;
   if (keys.has("arrowleft") || keys.has("a")) mx -= 1;
   if (keys.has("arrowright") || keys.has("d")) mx += 1;
-  if (keys.has("arrowup") || keys.has("w")) my += 1;
-  if (keys.has("arrowdown") || keys.has("s")) my -= 1;
+  // y is inverted (up moves the bat toward y = 0), which felt more natural in play
+  if (keys.has("arrowup") || keys.has("w")) my -= 1;
+  if (keys.has("arrowdown") || keys.has("s")) my += 1;
   if (bat.wide > 0) {
     bat.wide -= dt;
     if (bat.wide <= 0) { bat.wide = 0; bat.hw = BAT_HW_NORMAL; snd.shrink(); notify("Bat back to normal", "dim"); }
@@ -516,7 +517,7 @@ function step(dt) {
     mx = my = 0;
   }
   const sens = padSens();
-  const px = padDX * sens, py = -padDY * sens;           // screen y grows downward
+  const px = padDX * sens, py = padDY * sens;            // inverted y, same as the keys
   padDX = padDY = 0;
   const wantX = bat.x + mx * BAT_SPEED * dt + px, wantY = bat.y + my * BAT_SPEED * dt + py;
   bat.x = clamp(wantX, bat.hw, N3 - bat.hw);
@@ -640,7 +641,9 @@ function addVoxel(x, y, z, k, c) {
 }
 
 // axis-aligned box with a halo around it
+// (both splats compare squared distances first, so cells beyond the halo cost no sqrt)
 function splatBox(cx, cy, cz, hx, hy, hz, halo, coreColor, coreGain, haloColor, haloGain) {
+  const halo2 = halo * halo;
   const x0 = Math.max(0, Math.floor(cx - hx - halo)), x1 = Math.min(N3 - 1, Math.ceil(cx + hx + halo));
   const y0 = Math.max(0, Math.floor(cy - hy - halo)), y1 = Math.min(N3 - 1, Math.ceil(cy + hy + halo));
   const z0 = Math.max(0, Math.floor(cz - hz - halo)), z1 = Math.min(N3 - 1, Math.ceil(cz + hz + halo));
@@ -650,12 +653,9 @@ function splatBox(cx, cy, cz, hx, hy, hz, halo, coreColor, coreGain, haloColor, 
       const dy = Math.max(0, Math.abs(y + 0.5 - cy) - hy);
       for (let x = x0; x <= x1; x++) {
         const dx = Math.max(0, Math.abs(x + 0.5 - cx) - hx);
-        const d = Math.sqrt(dx * dx + dy * dy + dz * dz);
-        if (d === 0) addVoxel(x, y, z, coreGain, coreColor);
-        else {
-          const k = falloff(d, halo);
-          if (k > 0) addVoxel(x, y, z, k * haloGain, haloColor);
-        }
+        const d2 = dx * dx + dy * dy + dz * dz;
+        if (d2 === 0) addVoxel(x, y, z, coreGain, coreColor);
+        else if (d2 < halo2) addVoxel(x, y, z, falloff(Math.sqrt(d2), halo) * haloGain, haloColor);
       }
     }
   }
@@ -663,7 +663,7 @@ function splatBox(cx, cy, cz, hx, hy, hz, halo, coreColor, coreGain, haloColor, 
 
 // sphere with a halo around it
 function splatBall(cx, cy, cz, r, halo, coreColor, haloColor, haloGain) {
-  const R = r + halo;
+  const R = r + halo, R2 = R * R, r2 = r * r;
   const x0 = Math.max(0, Math.floor(cx - R)), x1 = Math.min(N3 - 1, Math.ceil(cx + R));
   const y0 = Math.max(0, Math.floor(cy - R)), y1 = Math.min(N3 - 1, Math.ceil(cy + R));
   const z0 = Math.max(0, Math.floor(cz - R)), z1 = Math.min(N3 - 1, Math.ceil(cz + R));
@@ -673,12 +673,9 @@ function splatBall(cx, cy, cz, r, halo, coreColor, haloColor, haloGain) {
       const dy = y + 0.5 - cy;
       for (let x = x0; x <= x1; x++) {
         const dx = x + 0.5 - cx;
-        const d = Math.sqrt(dx * dx + dy * dy + dz * dz) - r;
-        if (d <= 0) addVoxel(x, y, z, 1, coreColor);
-        else {
-          const k = falloff(d, halo);
-          if (k > 0) addVoxel(x, y, z, k * haloGain, haloColor);
-        }
+        const d2 = dx * dx + dy * dy + dz * dz;
+        if (d2 <= r2) addVoxel(x, y, z, 1, coreColor);
+        else if (d2 < R2) addVoxel(x, y, z, falloff(Math.sqrt(d2) - r, halo) * haloGain, haloColor);
       }
     }
   }
