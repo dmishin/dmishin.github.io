@@ -133,6 +133,7 @@ Sulfamic (also known as amidosulfonic) acid is a moderately strong inorganic aci
     * [Potassium bis(sulfamato) chlorocuprate](potassium-sulfamato-chloro-cuprate.md), \ce{K2[Cu(SO3NH2)2Cl2]} - a very interesting sulfamate complex, shiny dark violet sticks
     * [Potassium bis(sulfamato) bromocuprate](potassium-sulfamato-bromo-cuprate.md), \ce{K2[Cu(SO3NH2)2Br2]} - bromine analog of the above complex, black tablets with a green tinge
     * [Ammonium bis(sulfamato) chlorocuprate](ammonium-sulfamato-chlorocuprate.md), \ce{(NH4)2[Cu(SO3NH2)2Cl2]} - ammonium analog, dark blue tablets
+* [Potassium copper sulfamate chloride](potassium-copper-sulfamate-chloride.md), \ce{Cu(NH2SO3)2*3KCl} (tentative)
 
 ## Hexakis(urea) iron(III) salts
 ![Hexakis(urea) iron(III) isopropyl sulfate](/crystals/images/hexakis-urea-iron-isopropyl-sulfate/t0cA9Sq.jpeg?size=64:)

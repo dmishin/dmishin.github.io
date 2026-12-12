@@ -9,7 +9,7 @@ Formula: \ce{K2[Cu(SO3NH2)2Cl2]}
 
 An unusual coordination complex of copper, producing lustrous dark violet crystals.
 
-It has a bromine analog: [potassium bis(sulfamato) bromocuprate](potassium-sulfamato-bromo-cuprate.md). Also, potassium can be replaced with ammonium: [ammonium bis(sulfamato) chlorocuprate](ammonium-sulfamato-chlorocuprate.md)
+It has a bromine analog: [potassium bis(sulfamato) bromocuprate](potassium-sulfamato-bromo-cuprate.md). Also, potassium can be replaced with ammonium: [ammonium bis(sulfamato) chlorocuprate](ammonium-sulfamato-chlorocuprate.md). A related green material: [potassium copper sulfamate chloride](potassium-copper-sulfamate-chloride.md).
 
 
 <!--more-->
