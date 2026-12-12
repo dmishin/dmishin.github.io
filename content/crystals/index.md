@@ -6,6 +6,9 @@ date: 2020-08-26
 
 [TOC]
 
+## Elements
+* [Sulfur](sulfur.md) \ce{S8}
+
 ## Sulfates
 ![Lithium sulfate](/crystals/images/lithium-sulfate/dsc04311.jpg?size=64:)
 ![Potassium sulfate](/crystals/images/potassium-sulfate/k2so4-2.jpg?size=64:)
