@@ -71,6 +71,7 @@ Salts of acetic acid. Most acetates are soluble, but few of them are suitable fo
 * [Potassium copper acetate](potassium-copper-acetate.md) \ce{K2[Cu(CH3COO)4]}
 
 ## Formates
+* [Ferric formate](ferric-formate.md) \ce{Fe(HCOO)3}
 * [Copper formate](copper-formate.md) \ce{Cu(HCO2)2*4H2O}
 * [Copper formate urea adduct](copper-formate-urea.md) \ce{Cu(HCO2)2*2CO(NH2)2}
 * [Sodium potassium hexakis(formato) ferrate(III)](sodium-potassium-formatoferrate.md) \ce{(Na,K)3[Fe(HCOO)6]}
