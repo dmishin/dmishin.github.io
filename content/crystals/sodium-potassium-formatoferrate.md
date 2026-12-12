@@ -21,7 +21,7 @@ When exposed to air, it slowly (over weeks or months) becomes covered with a bro
 
 ## Preparation
 
-Make a hot, concentrated (at least 30–40%) solution of K and Na formates (the exact ratio is not important, but I used equimolar amounts), then dissolve ferric formate in it. The light green solution is then chilled, and crystals of the compound precipitate. Instead of ferric formate, ferric chloride (or, I think, any other Fe(III) salt) can be used, though at some point sodium chloride may start to precipitate. If the solution becomes brown instead of green, the concentration of formate ions is not high enough.
+Make a hot, concentrated (at least 30–40%) solution of K and Na formates (the exact ratio is not important, but I used equimolar amounts), then dissolve [ferric formate](ferric-formate.md) in it. The light green solution is then chilled, and crystals of the compound precipitate. Instead of ferric formate, ferric chloride (or, I think, any other Fe(III) salt) can be used, though at some point sodium chloride may start to precipitate. If the solution becomes brown instead of green, the concentration of formate ions is not high enough.
 
 ## More photos
 [![Sodium potassium hexakis(formato) ferrate(III)](/crystals/images/sodium-potassium-formatoferrate/nakfefo-2.jpg?size=640:)](/crystals/images/sodium-potassium-formatoferrate/nakfefo-2.jpg)
