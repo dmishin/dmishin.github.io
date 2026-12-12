@@ -43,6 +43,10 @@ _TOKENS = [(re.compile(rx), group, kind) for rx, group, kind in [
 
 SPECIAL = {"->": "→", "<-": "←", "<->": "⇄", "<>": "⇌", "<=>": "⇌", "*": "·", "hnu": "hν"}
 
+# Characters Markdown would otherwise interpret (e.g. "[A](B)" as a link)
+_MD_ESCAPE = str.maketrans({"[": "&#91;", "]": "&#93;", "(": "&#40;", ")": "&#41;",
+                            "*": "&#42;", "_": "&#95;", "`": "&#96;", "\\": "&#92;"})
+
 
 def preprocess(text):
     """Replace every \\ce{...} outside code and math with HTML."""
@@ -69,7 +73,7 @@ def render(formula):
     out = []
     prev = None
     for tok, kind in tokenize(formula):
-        text = html.escape(SPECIAL.get(tok, tok))
+        text = html.escape(SPECIAL.get(tok, tok)).translate(_MD_ESCAPE)
         if kind == SUPER:
             out.append(f"<sup>{text}</sup>")
         elif kind == SUB or (kind == NUM and prev in (NAME, BRACE, SUPER)):

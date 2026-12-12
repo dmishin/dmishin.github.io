@@ -1,6 +1,6 @@
 ---
 title: Mannitol
-tags: organic,sweet,alcohol
+tags: organic,sweet,sugar alcohol
 date: 2019-10-19
 ---
 Formula: \ce{C6H14O6}

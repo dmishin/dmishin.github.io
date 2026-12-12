@@ -4,7 +4,9 @@ tags: sweet, sugar alcohol, organic
 date: 2019-10-19
 ---
 Formula: \ce{C4H10O4}
+
 [![Erythritol](/crystals/images/erythritol/dsc02734.jpg?size=640:)](/crystals/images/erythritol/dsc02734.jpg)
+
 One of the common sugar substitutes.
 
 <!--more-->
