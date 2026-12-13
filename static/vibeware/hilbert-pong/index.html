@@ -18,8 +18,7 @@
   #hud .lives { color: #e66; }
   #hud .wide { color: #4bd; }
   #hud .revealed { color: #fb4; font-size: 11px; font-weight: 700; letter-spacing: .12em; border: 1px solid #a73; border-radius: 3px; padding: 0 5px; margin-left: 10px; vertical-align: 2px; }
-  #hud2 { position: fixed; top: 28px; left: 0; right: 0; text-align: center; color: #666; font-size: 11px; font-variant-numeric: tabular-nums; pointer-events: none; }
-  #notes { position: fixed; top: 48px; left: 0; right: 0; display: flex; flex-direction: column; align-items: center; gap: 2px; pointer-events: none; }
+  #notes { position: fixed; top: 36px; left: 0; right: 0; display: flex; flex-direction: column; align-items: center; gap: 2px; pointer-events: none; }
   .note { font-size: 16px; font-weight: 700; text-shadow: 0 0 6px #000, 0 0 2px #000; animation: note 1.6s ease-out forwards; }
   .note.score { color: #eee; }
   .note.prize { color: #7f8; }
@@ -41,7 +40,8 @@
 
   /* panels: game over and start screen share one look */
   .panel { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; pointer-events: none; }
-  body.over #over, body.start #start { display: flex; }
+  body.over #over, body.start #start, body.trainover #trainOver { display: flex; }
+  body.trainover #over { display: none; }
   .panel .box { pointer-events: auto; background: rgba(0,0,0,.8); border: 1px solid #333; border-radius: 10px; padding: 26px 40px; text-align: center; color: #aaa; font-size: 16px; max-width: calc(100vw - 24px); box-sizing: border-box; }
   @media (max-width: 480px) { .panel .box { padding: 20px 18px; } }
   .panel h1 { margin: 0 0 14px; font-size: 26px; color: #eee; letter-spacing: .08em; }
@@ -52,10 +52,14 @@
   .panel button { margin-top: 18px; font-size: 14px; padding: 5px 16px; }
   .panel .controls { margin-top: 16px; font-size: 13px; line-height: 1.8; color: #999; text-align: left; display: inline-block; }
   .panel .controls b { color: #ddd; font-weight: 600; }
+  .panel .controls .cheat, .panel .controls .cheat b { color: #e55; }
+  body:not(.trainOK) .trainOnly { display: none !important; }
+  #trainMap { display: block; margin: 14px auto 0; width: 256px; height: 256px; max-width: 70vw; max-height: 70vw; border: 1px solid #3a4250; background: #06080c; image-rendering: auto; }
+  #trainBtn { margin-left: 8px; }
   .panel .what { display: block; margin-top: 12px; font-size: 13px; color: #79a; }
   body.touch .keysOnly, body:not(.touch) .touchOnly { display: none !important; }
   #start #playBtn { font-size: 16px; padding: 7px 28px; color: #ddd; }
-  body.start #hud, body.start #hud2 { visibility: hidden; }
+  body.start #hud { visibility: hidden; }
 
   /* ---- touch devices ---- */
   body.touch { touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; overscroll-behavior: none; }
@@ -97,32 +101,38 @@
   </div>
 </div>
 <div id="hud"><span id="stats"></span><button id="endBtn" tabindex="-1" title="End game (Esc)">End game</button><a id="helpBtn" class="btn" href="help.html" target="_blank" tabindex="-1">What is this?</a></div>
-<div id="hud2"></div>
 <div id="notes"></div>
 <div id="over" class="panel"><div class="box">
   <h1>GAME OVER</h1>
   <div>Score</div><div class="big" id="finalScore">0</div>
-  <div class="revealedNote" id="revealedNote">Reveal used in the game!</div>
+  <div class="revealedNote" id="revealedNote">Reveal (cheat) was used, so this high score is not recorded.</div>
   <div style="margin-top:14px">High score <b id="finalBest">0</b></div>
-  <div class="small">Revealed <span id="finalBestRevealed">0</span></div>
   <div class="new" id="newBest">New high score!</div>
   <button id="againBtn" tabindex="-1">Play again (Enter)</button>
+  <button id="menuBtn" tabindex="-1" style="margin-left:8px"><span class="keysOnly">Menu (Esc)</span><span class="touchOnly">Menu</span></button>
+</div></div>
+<div id="trainOver" class="panel"><div class="box">
+  <h1>TRAINING</h1>
+  <div>Caught <b id="trainStats">0 / 0 (0%)</b></div>
+  <canvas id="trainMap" width="512" height="512"></canvas>
+  <button id="trainAgainBtn" tabindex="-1"><span class="keysOnly">Train again (Enter)</span><span class="touchOnly">Train again</span></button>
+  <button id="trainMenuBtn" tabindex="-1" style="margin-left:8px"><span class="keysOnly">Menu (Esc)</span><span class="touchOnly">Menu</span></button>
 </div></div>
 <div id="start" class="panel"><div class="box">
   <h1>HILBERT PONG</h1>
   <div style="margin-top:14px">High score <b id="startBest">0</b></div>
-  <div class="small">Revealed <span id="startBestRevealed">0</span></div>
   <div class="controls keysOnly">
     <b>Arrows / WASD</b> move the bat<br>
-    <b>R</b> reveal the secret (cheat!)<br>
+    <span class="cheat"><b>R</b> reveal the secret (cheat!)</span><br>
+    <span class="trainOnly"><b>T</b> training: practise catching<br></span>
     <b>Space</b> pause &nbsp;·&nbsp; <b>Esc</b> end game &nbsp;·&nbsp; <b>+ / −</b> speed
   </div>
   <div class="controls touchOnly">
     <b>Drag</b> on the pad to move the bat<br>
-    <b>👁 Reveal</b> reveal the secret (cheat!)<br>
+    <span class="cheat"><b>👁 Reveal</b> reveal the secret (cheat!)</span><br>
     <b>⏸</b> pause &nbsp;·&nbsp; <b>✕</b> end game
   </div>
-  <div><button id="playBtn" tabindex="-1"><span class="keysOnly">Play (Enter)</span><span class="touchOnly">Play</span></button></div>
+  <div><button id="playBtn" tabindex="-1"><span class="keysOnly">Play (Enter)</span><span class="touchOnly">Play</span></button><button id="trainBtn" class="trainOnly" tabindex="-1"><span class="keysOnly">Training (T)</span><span class="touchOnly">Training</span></button></div>
   <a class="what" href="help.html" target="_blank">What is this?</a>
 </div></div>
 <div id="help">Arrows / WASD: move bat &nbsp;·&nbsp; R: reveal (cheat!) &nbsp;·&nbsp; Space: pause &nbsp;·&nbsp; + / −: speed &nbsp;·&nbsp; Esc: end game &nbsp;·&nbsp; H: hide this</div>
@@ -194,7 +204,7 @@ for (let z = 0; z < N3; z++)
 // ---------------------------------------------------------------------------
 // Tuning (all sizes in voxels, the cube is [0,64)^3, the open face is z = 0)
 // ---------------------------------------------------------------------------
-const BALL_R = 3, BALL_HALO = 13;
+const BALL_R = 3, BALL_HALO = 13, BALL_HALO_GAIN = 0.7;   // halo brightness factor (size unchanged)
 const BAT_HW_NORMAL = 9, BAT_HW_WIDE = 15, BAT_T = 2, BAT_HALO = 9;
 const BLOCK_HS = 7, BLOCK_HALO = 5, BLOCK_COUNT = 2, BLOCK_MIN_Z = 26;
 const PRIZE_HS = 4, PRIZE_HALO = 11, PRIZE_SPEED = 14, PRIZE_CHANCE = 1 / 3;
@@ -220,8 +230,10 @@ const HALO_START = 0.55;         // halo brightness right next to a core
 const DANGER_DIST = 36;          // how far from the open face an aura starts to redden
 const BLOCK_PULSE_PERIOD = 4;    // seconds for blue -> green -> blue
 
-const HS_KEY = "hilbertPong.highScore";                   // games played without reveal
-const HS_KEY_REVEALED = "hilbertPong.highScoreRevealed";  // games where reveal was used
+const HS_KEY = "hilbertPong.highScore";   // only games played without reveal are recorded
+
+const TRAIN_UNLOCK = 3000;       // training mode is offered once the high score is above this
+const TRAIN_REPLAY_CHANCE = 1 / 4, TRAIN_MISS_BUF = 10, TRAIN_MIN_VZ = 0.65, TRAIN_OVERSHOOT = 20;
 
 // ---------------------------------------------------------------------------
 // Helpers
@@ -295,13 +307,13 @@ const bat = { x: 32, y: 32, hw: BAT_HW_NORMAL, flash: 0, blocked: 0, wide: 0 };
 let blocks = [], prizes = [];
 let score = 0, lives = START_LIVES, over = false, secondAcc = 0, clock = 0;
 let speedMul = 1, paused = false;
-let highScore = 0, highScoreRevealed = 0;
-try {
-  highScore = +localStorage.getItem(HS_KEY) || 0;
-  highScoreRevealed = +localStorage.getItem(HS_KEY_REVEALED) || 0;
-} catch (e) {}
+let highScore = 0;
+try { highScore = +localStorage.getItem(HS_KEY) || 0; } catch (e) {}
 let revealed = false;        // did the player look at the 3D view during this game?
 let demo = true;             // start screen: the game plays itself, silently and unscored
+let training = false;        // training: no blocks, the bat catches balls launched from the far wall
+// training stats: shots = where each ball reached the bat plane; missBuf = starts of recent misses
+let tr = { caught: 0, lost: 0, shots: [], missBuf: [], cur: null };
 const revealOpen = () => document.body.classList.contains("reveal");
 
 function launch() {
@@ -331,6 +343,7 @@ function spawnBlock() {
 }
 
 function newGame() {
+  if (training) { startTraining(); return; }
   score = 0; lives = START_LIVES; over = false; secondAcc = 0;
   revealed = revealOpen();   // starting with the 3D view open counts too
   blocks = []; prizes = [];
@@ -342,23 +355,115 @@ function newGame() {
 
 function gameOver() {
   if (over || demo) return;
+  if (training) { endTraining(); return; }
   over = true;
   prizes = [];
   ball.hidden = 0;
-  const isNew = score > (revealed ? highScoreRevealed : highScore);
+  const beat = score > highScore;
+  const isNew = beat && !revealed;          // a game with reveal used is never recorded
   if (isNew) {
-    if (revealed) highScoreRevealed = score; else highScore = score;
-    try { localStorage.setItem(revealed ? HS_KEY_REVEALED : HS_KEY, String(score)); } catch (e) {}
+    highScore = score;
+    try { localStorage.setItem(HS_KEY, String(score)); } catch (e) {}
   }
   document.getElementById("finalScore").textContent = score;
   document.getElementById("finalBest").textContent = highScore;
-  document.getElementById("finalBestRevealed").textContent = highScoreRevealed;
-  document.getElementById("revealedNote").style.display = revealed ? "" : "none";
-  document.getElementById("newBest").textContent = revealed ? "New revealed high score!" : "New high score!";
+  document.getElementById("revealedNote").style.display = beat && revealed ? "" : "none";
   document.getElementById("newBest").style.display = isNew ? "" : "none";
   document.body.classList.add("over");
   snd.gameOver();
   if (isNew) snd.highScore();
+}
+
+// ---------------------------------------------------------------------------
+// Training: no blocks or prizes; balls come from the far wall and the bat catches them
+// ---------------------------------------------------------------------------
+const trainOK = () => highScore > TRAIN_UNLOCK;
+const trainPct = () => { const m = tr.caught + tr.lost; return m ? Math.round(100 * tr.caught / m) : 0; };
+
+function startTraining() {
+  demo = false; training = true; over = false;
+  setPaused(false);
+  tr = { caught: 0, lost: 0, shots: [], missBuf: tr.missBuf, cur: null };   // keep recent misses across rounds
+  score = 0; blocks = []; prizes = [];
+  bat.x = bat.y = 32; bat.hw = BAT_HW_NORMAL; bat.wide = 0;
+  document.body.classList.remove("start", "over", "trainover");
+  launchTraining();
+}
+
+function launchTraining() {
+  ball.hidden = 0; ball.flash = 0;
+  let s;
+  const buf = tr.missBuf;
+  if (buf.length && Math.random() < TRAIN_REPLAY_CHANCE) {
+    const src = buf[Math.floor(Math.random() * buf.length)];
+    s = { ...src, src };
+  } else {
+    // start on the far wall, aim at a point on the bat plane; the aim may overshoot a wall
+    // by a little (at most one bounce per axis), and steep angles are rejected
+    const z0 = N3 - BALL_R, z1 = BAT_T + BALL_R, lo = BALL_R - TRAIN_OVERSHOOT, hi = N3 - BALL_R + TRAIN_OVERSHOOT;
+    s = { x: 32, y: 32, z: z0, vx: 0, vy: 0, vz: -1 };
+    for (let tries = 0; tries < 100; tries++) {
+      const x = rnd(BALL_R, N3 - BALL_R), y = rnd(BALL_R, N3 - BALL_R);
+      const dx = rnd(lo, hi) - x, dy = rnd(lo, hi) - y, dz = z1 - z0;
+      const m = Math.hypot(dx, dy, dz);
+      if (-dz / m < TRAIN_MIN_VZ) continue;
+      s = { x, y, z: z0, vx: dx / m, vy: dy / m, vz: dz / m };
+      break;
+    }
+  }
+  tr.cur = s;
+  ball.x = s.x; ball.y = s.y; ball.z = s.z; ball.vx = s.vx; ball.vy = s.vy; ball.vz = s.vz;
+  snd.spawn();
+}
+
+// the ball reached the bat plane at (x, y)
+function trainingShot(x, y, caught) {
+  tr.shots.push({ x, y, caught });
+  const s = tr.cur, buf = tr.missBuf;
+  const i = s.src ? buf.indexOf(s.src) : -1;     // >= 0: this ball is a replayed miss still in the buffer
+  if (caught) {
+    tr.caught++;
+    if (i >= 0) buf.splice(i, 1);                     // a replayed miss caught: done with it
+    ball.flash = 1; bat.flash = 1;
+    snd.bat(); notify("Caught", "good");
+    ball.hidden = 0.6;
+  } else {
+    tr.lost++;
+    if (i < 0) {
+      buf.push({ x: s.x, y: s.y, z: s.z, vx: s.vx, vy: s.vy, vz: s.vz });
+      if (buf.length > TRAIN_MISS_BUF) buf.shift();
+    }
+    snd.lost(); notify("Missed", "bad"); haptic(70);
+  }
+}
+
+function endTraining() {
+  over = true;
+  ball.hidden = 0;
+  document.getElementById("trainStats").textContent = `${tr.caught} / ${tr.caught + tr.lost} (${trainPct()}%)`;
+  drawTrainMap();
+  document.body.classList.add("over", "trainover");
+}
+
+function drawTrainMap() {
+  const cv = document.getElementById("trainMap"), c = cv.getContext("2d");
+  const S = cv.width, k = S / N3;
+  c.clearRect(0, 0, S, S);
+  c.strokeStyle = "#1a1f28"; c.lineWidth = 1;          // light grid, one line per 8 voxels
+  c.beginPath();
+  for (let i = 8; i < N3; i += 8) { c.moveTo(i * k, 0); c.lineTo(i * k, S); c.moveTo(0, i * k); c.lineTo(S, i * k); }
+  c.stroke();
+  for (const s of tr.shots) {
+    c.fillStyle = s.caught ? "rgba(60,220,90,0.35)" : "rgba(240,60,50,0.35)";
+    c.beginPath(); c.arc(s.x * k, S - s.y * k, BALL_R * k, 0, Math.PI * 2); c.fill();   // y up, like the Up key
+  }
+}
+
+// from either end screen back to the start menu
+function toMenu() {
+  training = false;
+  document.body.classList.remove("trainover");
+  showStart();
 }
 
 // short-lived event notifications, newest on top; small score ticks are not shown
@@ -387,7 +492,7 @@ function togglePause() { setPaused(!paused); }
 function toggleReveal() {
   document.body.classList.toggle("reveal"); resize();
   document.getElementById("tReveal").classList.toggle("on", revealOpen());
-  if (revealOpen() && !over && !revealed) { revealed = true; notify("Revealed", "reveal"); }
+  if (revealOpen() && !over && !revealed && !training) { revealed = true; notify("Revealed", "reveal"); }
 }
 function openHelp() { setPaused(true); window.open("help.html", "_blank"); }
 
@@ -395,6 +500,8 @@ addEventListener("keydown", e => {
   ensureAudio();
   const k = e.key.toLowerCase();
   if (demo && (k === "enter" || k === " ")) { e.preventDefault(); startGame(); return; }
+  if (demo && k === "t" && trainOK()) { startTraining(); return; }
+  if (over && k === "escape") { toMenu(); return; }
   if (k === "r") toggleReveal();
   else if (k === "h") document.body.classList.toggle("nohelp");
   else if (k === " ") togglePause();
@@ -452,7 +559,7 @@ function enableTouch() {
   document.getElementById("againBtn").textContent = "Play again";
   resize();
 }
-for (const [id, fn] of [["endBtn", gameOver], ["againBtn", newGame]]) {
+for (const [id, fn] of [["endBtn", gameOver], ["againBtn", newGame], ["trainAgainBtn", startTraining], ["trainMenuBtn", toMenu], ["menuBtn", toMenu], ["trainBtn", () => { ensureAudio(); startTraining(); }]]) {
   const b = document.getElementById(id);
   b.addEventListener("mousedown", e => e.preventDefault());   // never take keyboard focus
   b.addEventListener("click", fn);
@@ -471,7 +578,7 @@ function keepBallMovingInZ() {
   }
 }
 
-function wallBounce() { ball.flash = 1; score += PTS_WALL; snd.wall(); }
+function wallBounce() { ball.flash = 1; if (!training) score += PTS_WALL; snd.wall(); }
 
 function hitBlock(i) {
   const b = blocks[i];
@@ -535,8 +642,10 @@ function step(dt) {
   if (over) return;
 
   // time bonus
-  secondAcc += dt;
-  while (secondAcc >= 1) { secondAcc -= 1; score += PTS_SECOND; }
+  if (!training) {
+    secondAcc += dt;
+    while (secondAcc >= 1) { secondAcc -= 1; score += PTS_SECOND; }
+  }
 
   // prizes: fly straight at the open face
   for (const p of prizes) {
@@ -557,7 +666,7 @@ function step(dt) {
   if (ball.hidden > 0) {
     ball.danger = 0;
     ball.hidden -= dt;
-    if (ball.hidden <= 0) launch();
+    if (ball.hidden <= 0) { if (training) launchTraining(); else launch(); }
     return;
   }
 
@@ -597,7 +706,15 @@ function step(dt) {
   if (ball.vz < 0 && prevZ >= face && ball.z < face) {
     const dx = ball.x - bat.x, dy = ball.y - bat.y;
     const reach = bat.hw + BALL_R + 1;            // generous: any overlap counts
-    if (Math.abs(dx) <= reach && Math.abs(dy) <= reach) {
+    const hit = Math.abs(dx) <= reach && Math.abs(dy) <= reach;
+    if (training) {
+      // the crossing point, interpolated back to the face plane
+      const t = (prevZ - face) / (prevZ - ball.z);
+      const cx = clamp(ball.x - ball.vx * sp * (1 - t), BALL_R, N3 - BALL_R);
+      const cy = clamp(ball.y - ball.vy * sp * (1 - t), BALL_R, N3 - BALL_R);
+      trainingShot(cx, cy, hit);
+      if (hit) { ball.danger = 0; return; }       // caught: the ball stops and vanishes
+    } else if (hit) {
       ball.z = face;
       ball.vz = Math.abs(ball.vz);
       ball.vx += 0.5 * dx / reach;                // off-centre hits deflect, so you can aim
@@ -611,7 +728,7 @@ function step(dt) {
 
   // escaped
   if (ball.z < -BALL_R) {
-    if (!demo) {
+    if (!demo && !training) {
       lives--;
       snd.lost(); notify("−1 life", "bad"); haptic(70);
       if (lives <= 0) { gameOver(); return; }
@@ -712,7 +829,7 @@ function renderScreen() {
 
   if (!over && ball.hidden <= 0) {
     const { gain, color } = auraLook(ball, BALL_COLOR, 0);
-    splatBall(ball.x, ball.y, ball.z, BALL_R, BALL_HALO, BALL_COLOR, color, gain);
+    splatBall(ball.x, ball.y, ball.z, BALL_R, BALL_HALO, BALL_COLOR, color, gain * BALL_HALO_GAIN);
   }
 
   sctx.putImageData(img, 0, 0);
@@ -807,7 +924,7 @@ function renderReveal() {
       const r0 = BALL_R / (BALL_R + BALL_HALO);
       g.addColorStop(0, rgba(BALL_COLOR, 1));
       g.addColorStop(r0, rgba(BALL_COLOR, 1));
-      g.addColorStop(r0 + 0.01, rgba(color, Math.min(1, 0.3 * gain)));
+      g.addColorStop(r0 + 0.01, rgba(color, Math.min(1, 0.3 * gain * BALL_HALO_GAIN)));
       g.addColorStop(1, rgba(color, 0));
       c.fillStyle = g;
       c.beginPath(); c.arc(x, y, (BALL_R + BALL_HALO) * f, 0, Math.PI * 2); c.fill();
@@ -821,16 +938,18 @@ function renderReveal() {
 // HUD
 // ---------------------------------------------------------------------------
 const statsEl = document.getElementById("stats");
-const hud2El = document.getElementById("hud2");
 let lastHud = "";
 function renderHud() {
-  let s = `Score <b>${score}</b> &nbsp;·&nbsp; Lives <b class="lives">${lives}</b> &nbsp;·&nbsp; Best ${highScore}`;
-  if (revealed && !over) s += `<span class="revealed">REVEALED</span>`;
-  if (bat.wide > 0) s += ` &nbsp;·&nbsp; <span class="wide">Wide bat ${Math.ceil(bat.wide)}s</span>`;
+  let s;
+  if (training) {
+    s = `Training &nbsp;·&nbsp; Caught: <b>${tr.caught}</b>/${tr.caught + tr.lost} (${trainPct()}%)`;
+  } else {
+    s = `Score <b>${score}</b> &nbsp;·&nbsp; Lives <b class="lives">${lives}</b> &nbsp;·&nbsp; Best ${highScore}`;
+    if (revealed && !over) s += `<span class="revealed">REVEALED</span>`;
+    if (bat.wide > 0) s += ` &nbsp;·&nbsp; <span class="wide">Wide bat ${Math.ceil(bat.wide)}s</span>`;
+  }
   if (paused && !over) s += ` &nbsp;·&nbsp; Paused`;
   if (s !== lastHud) { statsEl.innerHTML = s; lastHud = s; }
-  const s2 = `Revealed best ${highScoreRevealed}`;
-  if (hud2El.textContent !== s2) hud2El.textContent = s2;
 }
 
 // ---------------------------------------------------------------------------
@@ -868,17 +987,18 @@ resize();
 
 // start screen with the demo running behind it
 function showStart() {
-  demo = true;
+  demo = true; training = false;
   setPaused(false);
   document.getElementById("startBest").textContent = highScore;
-  document.getElementById("startBestRevealed").textContent = highScoreRevealed;
+  document.body.classList.toggle("trainOK", trainOK());
+  document.body.classList.remove("trainover");
   document.body.classList.add("start");
   newGame();
 }
 function startGame() {
   if (!demo) return;
   ensureAudio();
-  demo = false;
+  demo = false; training = false;
   setPaused(false);
   document.body.classList.remove("start");
   newGame();
