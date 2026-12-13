@@ -162,6 +162,9 @@ Salts of the complex cation \ce{[Fe(urea)6]^(3+)} often crystallize well and hav
 * [Sodium tetraborate](borax.md) \ce{Na2B4O7*10H2O}, known as borax
 * [Sodium boro-formate](sodium-boroformate.md) \ce{NaH2BO3*2HCOOH*2H2O} - a scarcely described compound, formed by sodium borate and formic acid.
 * [Sodium hexacyanoferrate(II)](sodium-hexacyanoferrate.md) \ce{Na4[Fe(CN)6]*10H2O}
+
+### Carbonates
+* [Sodium bicarbonate](sodium-bicarbonate.md) \ce{NaHCO3}, also known as baking soda.
 * [Sodium bis(carbonato) cuprate](sodium-bis-carbonato-cuprate.md) \ce{Na2[Cu(CO3)2]*3H2O}
 
 ### Carbohydrates and related compounds
