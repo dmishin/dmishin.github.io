@@ -1,2 +1,5 @@
 output/
 __pycache__/
+/*.md
+!/README.md
+settings.json
