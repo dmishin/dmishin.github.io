@@ -47,6 +47,8 @@ Text arguments (`\text`, `\colorbox`, `\fbox`) can hold math between dollar sign
 A command outside this list is an error at its place in the formula, with the nearest supported command.
 A few are accepted with a warning and left out: `\tag` (number the equation with `{#eq:…}` instead),
 `\hline` and `\cline` (Word's math has no rules), `\hdotsfor`.
+Word does not show an ampersand in a row of `aligned`, `gathered` and the like, so `\&` there is a
+warning; write it in words, as `\text{ and }`.
 
 ### Raw OMML
 

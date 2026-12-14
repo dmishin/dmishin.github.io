@@ -45,7 +45,11 @@ Some LaTeX cannot be a macro, and stays an error that says what to write:
 - `\section{…}` and `\index{…}`: redocx has commands of these names that mean something else (page setup, the
   printed index). Write `= Title` and `\ix{term}`.
 - Commands with two arguments, such as `\href{url}{text}` and `\textcolor{red}{x}`.
-- Environments (`\begin{itemize}`), `\label`, citations, `\includegraphics` and the rest of the tables below.
+- Environments (`\begin{itemize}`), `\label` and the rest of the tables below.
+
+References, citations and pictures with one argument work: `\eqref{x}`, `\autoref{x}`, `\cref{x}` and `\Cref{x}`
+are `@x`; `\citep{k}` and `\parencite{k}` are `\cite{k}`; `\citet{k}` is `\textcite{k}`; `\includegraphics{f.png}`
+is `\image{f.png}`, and `width=` takes a redocx length (`50%`, not `.5\textwidth`).
 
 To get only redocx, pass `--no-latex` to `redocx build` or `redocx check`: every LaTeX command is then an error
 with a hint, which helps when converting a file to native redocx.
@@ -107,9 +111,9 @@ with a hint, which helps when converting a file to native redocx.
 
 | LaTeX | redocx |
 |-------|----------|
-| `itemize` with `\item` | lines starting `- ` |
-| `enumerate` with `\item` | lines starting `1. ` (nested: `a. `) |
-| nested environments | indented items |
+| `itemize` with `\item` | lines starting `- `, or `\list[Bullets]{\item{…} \item{…}}` |
+| `enumerate` with `\item` | lines starting `1. ` (nested: `a. `), or `\list{\item{…} \item{…}}` |
+| nested environments | indented items, or an `\item` inside an `\item` |
 | `enumitem` settings | a `numbering` definition in a style sheet, used with `\list[Name]{…}` |
 | `\setcounter{enumi}{4}` | `\list[Numbers, restart=5]{…}` |
 | resuming a list | `\list[Name, continue]{…}` |
@@ -165,7 +169,7 @@ with a hint, which helps when converting a file to native redocx.
 | `\multicolumn{3}{c}{x}` | `\cell[colspan=3, align=center]{x}` then two empty cells | |
 | `\multirow{2}{*}{x}` | `\cell[rowspan=2]{x}` | |
 | `longtable` with `\endhead` | `header-rows=1` | every Word table can break across pages |
-| `\rowcolor`, `\cellcolor` | a table style, or `\cell[shade=…]` | |
+| `\rowcolor`, `\cellcolor` | a table style, or `\cell[shading=…]` | |
 | `table` environment with `\caption` | `\caption{…}` right before the table | |
 
 ## Math

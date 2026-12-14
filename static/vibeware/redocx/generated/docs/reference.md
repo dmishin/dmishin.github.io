@@ -26,7 +26,7 @@ are described in the [syntax guide](guide/syntax.md) and the [macro guide](guide
 ## Commands by topic
 
 - **Preamble: the document as a whole:** [`\document`](#cmd-document), [`\meta`](#cmd-meta), [`\settings`](#cmd-settings), [`\use`](#cmd-use), [`\include`](#cmd-include), [`\styles`](#cmd-styles), [`\bibliography`](#cmd-bibliography)
-- **Paragraphs, lists and tab stops:** [`\p`](#cmd-p), [`\align`](#cmd-align), [`\list`](#cmd-list), [`\tabs`](#cmd-tabs)
+- **Paragraphs, lists and tab stops:** [`\p`](#cmd-p), [`\heading`](#cmd-heading), [`\align`](#cmd-align), [`\list`](#cmd-list), [`\item`](#cmd-item), [`\tabs`](#cmd-tabs)
 - **Sections, headers and footers:** [`\section`](#cmd-section), [`\header`](#cmd-header), [`\footer`](#cmd-footer), [`\watermark`](#cmd-watermark)
 - **Tables:** [`\table`](#cmd-table), [`\row`](#cmd-row), [`\cell`](#cmd-cell)
 - **Captions, contents and the index:** [`\caption`](#cmd-caption), [`\figure`](#cmd-figure), [`\toc`](#cmd-toc), [`\listof`](#cmd-listof), [`\index`](#cmd-index), [`\ix`](#cmd-ix), [`\printbibliography`](#cmd-printbibliography)
@@ -34,7 +34,8 @@ are described in the [syntax guide](guide/syntax.md) and the [macro guide](guide
 - **Links, references and notes:** [`\link`](#cmd-link), [`\url`](#cmd-url), [`\ref`](#cmd-ref), [`\pageref`](#cmd-pageref), [`\footnote`](#cmd-footnote), [`\endnote`](#cmd-endnote), [`\cite`](#cmd-cite), [`\textcite`](#cmd-textcite), [`\comment`](#cmd-comment)
 - **Fields and counters:** [`\pagenum`](#cmd-pagenum), [`\numpages`](#cmd-numpages), [`\sectionpages`](#cmd-sectionpages), [`\date`](#cmd-date), [`\field`](#cmd-field), [`\seq`](#cmd-seq)
 - **Breaks:** [`\br`](#cmd-br), [`\tab`](#cmd-tab), [`\pagebreak`](#cmd-pagebreak), [`\columnbreak`](#cmd-columnbreak)
-- **Pictures, text boxes and forms:** [`\image`](#cmd-image), [`\textbox`](#cmd-textbox), [`\control`](#cmd-control), [`\embed-docx`](#cmd-embed-docx)
+- **Pictures, text boxes and forms:** [`\image`](#cmd-image), [`\textbox`](#cmd-textbox), [`\control`](#cmd-control)
+- **Other documents:** [`\embed-docx`](#cmd-embed-docx), [`\embed-rtf`](#cmd-embed-rtf), [`\include-rtf`](#cmd-include-rtf)
 - **Math:** [`\math`](#cmd-math), [`\m`](#cmd-m)
 - **Escape hatches:** [`\raw`](#cmd-raw)
 - **Not implemented:** [`\ins`](#cmd-ins), [`\del`](#cmd-del)
@@ -55,6 +56,7 @@ Document-wide choices: language, smart quotes, template.
 |--------|-------|---------|
 | `lang` | language tag, e.g. en-US | the document language (en-US) |
 | `smart-quotes` | on \| off | curly quotes and dashes |
+| `quotes` | text | the quotes `"` and `'` become, for every language: «»„“ (two: `"` only) |
 | `template` | text | a .dotx or .docx to compile into |
 | `page-color` | #RRGGBB \| auto \| theme.<name> | the colour of every page |
 
@@ -152,6 +154,22 @@ A paragraph with a style or direct paragraph formatting.
 | `id` | text | a label to refer to this with @label |
 | `drop-cap` | on \| off \| (lines=..., in-margin) | a large first letter over the first lines |
 
+<a id="cmd-heading"></a>
+### `\heading`
+
+A heading: the command form of `= Heading`.
+
+- **Where:** a block of its own.
+- **Body:** text and commands.
+- **Positional option:** `level`.
+- **Also takes** every one of the [paragraph properties](#paragraph-properties) as an option.
+
+| Option | Value | Meaning |
+|--------|-------|---------|
+| `level` | a whole number from 1 to 9 | the heading level, 1 to 9 (default 1) |
+| `id` | text | a label to refer to this with @label |
+| `unnumbered` | on \| off | no number, as `=* Heading` |
+
 <a id="cmd-align"></a>
 ### `\align`
 
@@ -176,9 +194,21 @@ A list with a named numbering definition.
 
 | Option | Value | Meaning |
 |--------|-------|---------|
-| `numbering` (required) | text | the numbering definition |
+| `numbering` | text | the numbering definition (default: Numbers) |
 | `continue` | on \| off | continue the previous list of this numbering |
 | `restart` | a whole number of at least 0 | the number to start at |
+
+<a id="cmd-item"></a>
+### `\item`
+
+A list item inside `\list`: the command form of `- ` and `1. ` items.
+
+- **Where:** a block of its own.
+- **Body:** text and commands.
+
+| Option | Value | Meaning |
+|--------|-------|---------|
+| `id` | text | a label to refer to this with @label |
 
 <a id="cmd-tabs"></a>
 ### `\tabs`
@@ -324,7 +354,7 @@ A table cell: any blocks.
 |--------|-------|---------|
 | `colspan` | a whole number of at least 1 | the number of columns it spans |
 | `rowspan` | a whole number of at least 1 | the number of rows it spans |
-| `shade` | #RRGGBB \| theme.<name> | the cell's background |
+| `shade` | #RRGGBB \| theme.<name> | the older name of `shading` |
 | `valign` | one of top \| center \| bottom | where the content sits in a taller cell |
 | `align` | one of left \| center \| right \| justify \| distribute | paragraph alignment |
 
@@ -846,7 +876,8 @@ A text box: blocks in a frame, inline or floating.
 |--------|-------|---------|
 | `width` | a length (12cm) or a percentage of the text width (50%) | default: the text width |
 | `height` | a length such as 12pt or 2.5cm | default: as tall as its text |
-| `fill` | #RRGGBB \| auto \| theme.<name> | the background colour |
+| `shading` | #RRGGBB \| auto \| theme.<name> | the background colour |
+| `fill` | #RRGGBB \| auto \| theme.<name> | the older name of `shading` |
 | `border` | (style, width, colour, space=…) \| none | a line around it |
 | `padding` | (all=..., top=..., bottom=..., left=..., right=...) | space between the frame and the text |
 | `valign` | one of top \| center \| bottom | where the text sits in a taller box |
@@ -882,10 +913,28 @@ A content control: a field to fill in Word (the body: its value).
 | `width` | a length such as 12pt or 2.5cm | an empty picture control's size (4cm) |
 | `height` | a length such as 12pt or 2.5cm | (3cm) |
 
+## Other documents
+
 <a id="cmd-embed-docx"></a>
 ### `\embed-docx`
 
 Another .docx, which Word merges in when it opens the document.
+
+- **Where:** a block of its own.
+- **Body:** a file name, read as is (only `\}` and `\\` are escapes).
+
+<a id="cmd-embed-rtf"></a>
+### `\embed-rtf`
+
+An .rtf file, which Word converts and puts in when it opens the document.
+
+- **Where:** a block of its own.
+- **Body:** a file name, read as is (only `\}` and `\\` are escapes).
+
+<a id="cmd-include-rtf"></a>
+### `\include-rtf`
+
+An .rtf file's text, formatting, tables and pictures, put in here.
 
 - **Where:** a block of its own.
 - **Body:** a file name, read as is (only `\}` and `\\` are escapes).

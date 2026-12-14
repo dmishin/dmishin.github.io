@@ -63,7 +63,7 @@ A text box holds blocks (paragraphs, lists, tables) in a frame, inline or floati
 as a picture:
 
 ```rdx
-\textbox[width=6cm, border=(single, 1pt, theme.accent1), fill=theme.accent1.lighter(80%), x=right, padding=0.3cm]{
+\textbox[width=6cm, border=(single, 1pt, theme.accent1), shading=theme.accent1.lighter(80%), x=right, padding=0.3cm]{
   *Key figure*
 
   Revenue grew 12% in the quarter.
@@ -71,7 +71,7 @@ as a picture:
 The text box floats at the right of the column, and this text flows around it.
 ```
 
-Its own options: `width` (default: the text width), `height` (default: as tall as its text), `fill`, `border`,
+Its own options: `width` (default: the text width), `height` (default: as tall as its text), `shading` (or `fill`), `border`,
 `padding`, `valign` and `rotate`. A text box cannot hold notes, or sit in a figure.
 
 ## Watermarks
@@ -90,6 +90,18 @@ is written the way Word's Design > Watermark writes it, so Word's *Remove Waterm
 ## Other documents and drawings
 
 - `\embed-docx{part.docx}` inserts another Word document, which Word merges in when it opens the file.
+- `\embed-rtf{part.rtf}` inserts an RTF file, which Word converts when it opens the file, tables and pictures
+  included. Other programs may show nothing there until the file has been saved in Word.
+- `\include-rtf{part.rtf}` reads an RTF file when the document compiles and puts its paragraphs, tables and
+  pictures in as the document's own, with their direct formatting. It shows the same in every program. Footnotes,
+  headers, comments and shapes other than pictures are left out with a warning; use `\embed-rtf` when they matter.
+  Styles are not kept, and list numbers stay as text.
+
+```rdx
+The note from the measuring software:
+
+\include-rtf{media/note.rtf}
+```
 - Diagrams and charts go in as pictures: draw them with any tool, export SVG (with a PNG fallback) or PNG, and use
   `\image`. Native Word charts and shapes are not supported yet.
 - The callouts of `std:callout` are shaded one-cell tables, often a better choice than text boxes for boxed text
