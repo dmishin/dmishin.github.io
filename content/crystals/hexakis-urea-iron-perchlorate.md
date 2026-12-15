@@ -20,3 +20,6 @@ It crystallizes poorly: the crystals are small, and parasitic crystals often for
 Due to the very small amount of the substance (I only got a few grams), I have not yet obtained better-quality crystals. In addition, I neglected the experiment for a while, and the solution partially dried out, spoiling part of the crystal's surface.
 
 [Imgur gallery with 2 more photos](https://imgur.com/gallery/hexakis-urea-iron-iii-perchlorate-fe-urea-clo-oi0XIUw)
+
+## References
+* K. A. Béres, Z. Homonnay, L. Kótai, [Hexakis(urea-O)iron Complex Salts as a Versatile Material Family: Overview of Their Properties and Applications](https://doi.org/10.1021/acsomega.3c09635), ACS Omega 9 (2024) 11148–11167

@@ -1,6 +1,6 @@
 ---
 title: Unknown potassium copper sulfamate chloride
-tags: potassium, sulfamate, copper, chloride, complex, double salt
+tags: potassium, sulfamate, copper, chloride, complex, double salt, no literature
 date: 2020-12-07
 ---
 Formula (tentative): \ce{Cu(NH2SO3)2*3KCl}

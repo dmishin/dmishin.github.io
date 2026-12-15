@@ -40,3 +40,7 @@ See full [Imgur gallery](https://imgur.com/gallery/crystal-of-glutamic-acid-hydr
 [![Glutamic acid hydrobromide](/crystals/images/glutamic-acid-hydrobromide/glu-hbr2.jpg?size=640:)](/crystals/images/glutamic-acid-hydrobromide/glu-hbr2.jpg)
 
 [![Glutamic acid hydrobromide](/crystals/images/glutamic-acid-hydrobromide/glu-hbr3.jpg?size=640:)](/crystals/images/glutamic-acid-hydrobromide/glu-hbr3.jpg)
+
+## References
+* S. Natarajan et al., [Growth, structural, thermal and optical studies on L-glutamic acid hydrobromide – A new semiorganic NLO material](https://doi.org/10.1002/crat.200711089), Cryst. Res. Technol. 43 (2008) 713–719
+* R. Sathyalakshmi, G. Bhagavannarayana, P. Ramasamy, [Growth and characterization of a new NLO material: L-Glutamic acid hydro bromide &#91;L-GluHBr&#93;](https://doi.org/10.1016/j.materresbull.2008.10.012), Materials Research Bulletin 44 (2009) 1097–1101

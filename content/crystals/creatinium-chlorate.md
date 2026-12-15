@@ -1,6 +1,6 @@
 ---
 title: Creatinium chlorate
-tags: chlorate, organic, semiorganic, amino acid
+tags: chlorate, organic, semiorganic, amino acid, no literature
 date: 2021-01-24
 ---
 Formula: \ce{Cre*HClO3}, where Cre is creatine.

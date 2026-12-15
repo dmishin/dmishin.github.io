@@ -25,6 +25,7 @@ Sulfates are salts of sulfuric acid \ce{H2SO4}. Many of them are good materials 
 * [Copper(II) sulfate](copper-sulfate.md), \ce{CuSO4*5H2O}
 * [Sodium ammonium sulfate](sodium-ammonium-sulfate.md), \ce{NH4NaSO4*2H2O}
 * [Praseodymium sulfate](praseodymium-sulfate.md), \ce{Pr2(SO4)3*8H2O}
+* [Ammoniovoltaite](ammoniovoltaite.md) \ce{(NH4)2Fe^(II)5Fe^(III)3Al(SO4)12*18H2O} (tentative)
 
 Sulfuric acid also forms salts or adducts with some organic compounds and complex ions.
 
@@ -78,6 +79,7 @@ Salts of acetic acid. Most acetates are soluble, but few of them are suitable fo
 * [Copper formate](copper-formate.md) \ce{Cu(HCO2)2*4H2O}
 * [Copper formate urea adduct](copper-formate-urea.md) \ce{Cu(HCO2)2*2CO(NH2)2}
 * [Sodium potassium hexakis(formato) ferrate(III)](sodium-potassium-formatoferrate.md) \ce{(Na,K)3[Fe(HCOO)6]}
+* [Guanidinium ferriformate](guanidinium-ferriformate.md) \ce{(CN3H6)3[Fe(HCOO)6]} (tentative)
 
 ## Nitrates
 Salts of nitric acid \ce{HNO3}. Most nitrates are extremely soluble in water and even deliquescent, which makes them poorly suited for crystal growing.
@@ -89,6 +91,7 @@ Salts of nitric acid \ce{HNO3}. Most nitrates are extremely soluble in water and
 ## Chlorates
 * [Sodium chlorate](sodium-chlorate.md) \ce{NaClO3}
 * [Creatinium chlorate](creatinium-chlorate.md) \ce{Cre*HClO3}
+* [β-Alanine chlorate](beta-alanine-chlorate.md) \ce{C3H7NO2*HClO3} (tentative)
 
 ## Chlorides
 * [Sodium chloride](sodium-chloride.md) \ce{NaCl}, table salt (very hard to grow)
@@ -143,11 +146,13 @@ Sulfamic (also known as amidosulfonic) acid is a moderately strong inorganic aci
 Salts of the complex cation \ce{[Fe(urea)6]^(3+)} often crystallize well and have an unusual color for an Fe(III) compound, ranging from sky-blue to green.
 
 * [Hexakis(urea) iron(III) tetrachlorozincate](hexakis-urea-iron-chlorozincate.md) \ce{[Fe(CON2H4)6][ZnCl4]Cl*2H2O}
+* [Hexakis(urea) iron(III) chloride](hexakis-urea-iron-chloride.md) \ce{[Fe(CON2H4)6]Cl3*?H2O}
 * [Hexakis(urea) iron(III) nitrate](hexakis-urea-iron-nitrate.md) \ce{[Fe(CON2H4)6](NO3)3}
 * [Hexakis(urea) iron(III) bromide](hexakis-urea-iron-bromide.md) \ce{[Fe(CON2H4)6]Br3}
 * [Hexakis(urea) iron(III) chlorate](hexakis-urea-iron-chlorate.md) \ce{[Fe(CON2H4)6](ClO3)3}
 * [Hexakis(urea) iron(III) perchlorate](hexakis-urea-iron-perchlorate.md) \ce{[Fe(CON2H4)6](ClO4)3}
 * [Hexakis(urea) iron(III) sulfamate](hexakis-urea-iron-sulfamate.md) \ce{[Fe(CON2H4)6](NH2SO3)3}
+* [Hexakis(urea) iron(III) methanesulfonate](hexakis-urea-iron-methanesulfonate.md) \ce{[Fe(CON2H4)6](CH3SO3)3}
 * [Hexakis(urea) iron(III) ethyl sulfate](hexakis-urea-iron-ethyl-sulfate.md) \ce{[Fe(CON2H4)6](C2H5SO4)3}
 * [Hexakis(urea) iron(III) isopropyl sulfate](hexakis-urea-iron-isopropyl-sulfate.md) \ce{[Fe(CON2H4)6](C3H7SO4)3}
 * [Hexakis(urea) iron(III) menthyl sulfate](hexakis-urea-iron-menthyl-sulfate.md) \ce{[Fe(CON2H4)6](C10H19SO4)3}
@@ -155,10 +160,13 @@ Salts of the complex cation \ce{[Fe(urea)6]^(3+)} often crystallize well and hav
 ## Alkyl sulfates and sulfonates
 * [Calcium ethyl sulfate](calcium-ethyl-sulfate.md) \ce{Ca(C2H5SO4)2}
 * [Calcium methanesulfonate](calcium-methanesulfonate.md) \ce{Ca(CH3SO3)2}
+* [Copper methanesulfonate](copper-methanesulfonate.md) \ce{Cu(CH3SO3)2*?H2O}
 
 ## Other salts
 * [Sodium Potassium tartrate](rochelle-salt.md) \ce{KNaC4H4O6*4H2O}, Rochelle salt
 * [Sodium citrate](sodium-citrate.md) \ce{Na3C3H4(OH)(COO)3*?H2O}
+* [Copper lactate](copper-lactate.md) \ce{Cu(C3H5O3)2*?H2O}
+* [Sodium titanyl salicylate](sodium-titanyl-salicylate.md) \ce{Na2[TiO(C7H4O3)2]*?H2O} (tentative)
 * [Sodium tetraborate](borax.md) \ce{Na2B4O7*10H2O}, known as borax
 * [Sodium boro-formate](sodium-boroformate.md) \ce{NaH2BO3*2HCOOH*2H2O} - a scarcely described compound, formed by sodium borate and formic acid.
 * [Sodium hexacyanoferrate(II)](sodium-hexacyanoferrate.md) \ce{Na4[Fe(CN)6]*10H2O}
@@ -189,3 +197,4 @@ Salts of the complex cation \ce{[Fe(urea)6]^(3+)} often crystallize well and hav
 * [Saccharin](saccharin.md) Free acid of saccharin, insoluble in water.
 * [Sodium saccharin](sodium-saccharin.md) Sodium salt of saccharin, a once-popular sugar substitute.
 * [Creatine cyclamate](creatine-cyclamate.md) \ce{C4H9N3O2*C6H11NHSO3H}
+* [Piperine](piperine.md) \ce{C17H19NO3}

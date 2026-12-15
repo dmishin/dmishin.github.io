@@ -1,7 +1,7 @@
 ---
 title: Copper β-alaninate urea adduct
 date: 2020-08-23
-tags: copper, amino acid, semiorganic, urea, adduct
+tags: copper, amino acid, semiorganic, urea, adduct, no literature
 ---
 Formula: \ce{Cu(C3H6NO2)2*?CON2H4}
 

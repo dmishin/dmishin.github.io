@@ -20,3 +20,6 @@ I prepared this compound in 2 steps. First I prepared pure glutamic acid by mixi
 The crystals are somewhat hygroscopic, so they must be stored in a hermetically sealed container.
 
 More photos: [imgur gallery](https://imgur.com/a/M6FfL)
+
+## References
+* B. Sridhar, N. Srinivasan, R. K. Rajaram, [Bis(L-glutamic acid) sulfate hemihydrate](https://doi.org/10.1107/S1600536802002234), Acta Cryst. E58 (2002) o272–o276

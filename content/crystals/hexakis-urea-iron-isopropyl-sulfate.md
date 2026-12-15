@@ -1,6 +1,6 @@
 ---
 title: Hexakis(urea) iron(III) isopropyl sulfate
-tags: iron, urea, complex, alkyl sulfate, semiorganic, hexakis urea iron
+tags: iron, urea, complex, alkyl sulfate, semiorganic, hexakis urea iron, no literature
 date: 2021-04-30
 ---
 Formula: \ce{[Fe(CON2H4)6](C3H7SO4)3}

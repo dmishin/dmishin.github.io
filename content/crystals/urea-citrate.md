@@ -54,3 +54,6 @@ This compound is generally safe.
 
 [![Urea Citrate](/crystals/images/urea-citrate-11/dsc01666.jpg?size=640:)](/crystals/images/urea-citrate-11/dsc01666.jpg)
 
+## References
+* B. Sandhu, A. S. Sinha, J. Desper, C. B. Aakeröy, [Modulating the physical properties of solid forms of urea using co-crystallization technology](https://doi.org/10.1039/C8CC01144C), Chem. Commun. 54 (2018) 4657–4660 (2:1 cocrystal)
+* [US patent 10420718, Effervescent compositions containing co-crystals of the acid part](https://patents.google.com/patent/US10420718B2/en) (1:1 cocrystal)

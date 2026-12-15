@@ -18,3 +18,6 @@ The solubility of the compound is significantly higher than that of the sodium a
 The crystals are almost cubic, with a very slight slant. Judging by their shape, they are monoclinic (though I am not sure). They appear to be stable in air.
 
 More photos: [imgur gallery](https://imgur.com/a/te7TY)
+
+## References
+* N. V. Novozhilova et al., [Crystal structure of the trihydrate of the lithium salt of iron (III) ethylenediaminetetraacetate](https://doi.org/10.1007/BF00743307), J. Struct. Chem. 14 (1974) 694–695

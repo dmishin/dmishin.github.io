@@ -1,6 +1,6 @@
 ---
 title: Hexakis(urea) iron(III) menthyl sulfate
-tags: iron, urea, complex, alkyl sulfate, semiorganic, hexakis urea iron
+tags: iron, urea, complex, alkyl sulfate, semiorganic, hexakis urea iron, no literature
 date: 2022-11-17
 ---
 Formula (expected): \ce{[Fe(CON2H4)6]((C10H19)SO4)3}
@@ -77,3 +77,6 @@ I did a few simple qualitative tests of the product.
 The presence of iron is easily detected by dissolving it in water: the solution turns brown. Ferrocyanide gives an intense blue color.
 
 The presence of the menthol ester is detected by boiling the solution: initially odorless, the solution decomposes and starts smelling of menthol.
+
+## More photos
+[![Hexakis(urea) iron(III) menthyl sulfate](/crystals/images/hexakis-urea-iron-menthyl-sulfate/fe-u-mint-so4-2.jpg?size=640:)](/crystals/images/hexakis-urea-iron-menthyl-sulfate/fe-u-mint-so4-2.jpg)

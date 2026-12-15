@@ -1,6 +1,6 @@
 ---
 title: Hexakis(urea) iron(III) tetrachlorozincate
-tags: iron, urea, complex, zinc, chloride, semiorganic, hexakis urea iron
+tags: iron, urea, complex, zinc, chloride, semiorganic, hexakis urea iron, no literature
 date: 2019-12-01
 ---
 Formula: \ce{[Fe(CON2H4)6][ZnCl4]Cl*2H2O}

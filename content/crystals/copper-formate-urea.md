@@ -24,3 +24,10 @@ Strangely, the literature mentions an adduct with 1 molecule of urea, but my exp
 The crystals were grown from small (2–4 mm) seeds. A crystal 2 cm long along its longest edge took almost exactly 3 weeks to grow.
 
 More photos: [imgur gallery](https://imgur.com/gallery/4Lk5hgF)
+
+## More photos
+[![Copper formate urea adduct](/crystals/images/copper-formate-urea/u-cu-fo.jpg?size=640:)](/crystals/images/copper-formate-urea/u-cu-fo.jpg)
+
+## References
+* T. Asaji, R. Ikeda, D. Nakamura, [Nitrogen-14 nuclear quadrupole resonance in antiferromagnetic copper(II) formate diurea dihydrate](https://doi.org/10.1021/j100479a021), J. Phys. Chem. 83 (1979) 2151–2156
+* [Copper(II) formate and urea adduct](https://en.crystalls.info/Copper%28II%29_formate_and_urea_complex) on crystalls.info

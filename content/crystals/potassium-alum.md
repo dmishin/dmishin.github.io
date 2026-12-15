@@ -59,5 +59,7 @@ This compound is safe.
 [![Potassium Alum](/crystals/images/alum/all-on-paper-dsc00819.jpg?size=640:)](/crystals/images/alum/all-on-paper-dsc00819.jpg)
 
 
+[![Potassium Alum](/crystals/images/alum/cubic-alum.jpg?size=640:)](/crystals/images/alum/cubic-alum.jpg)
+
 ## References
 * [My blog](http://dmishin.blogspot.com/2015/03/crystal-growing-potassium-alum.html)

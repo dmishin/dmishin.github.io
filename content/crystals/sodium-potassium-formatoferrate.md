@@ -1,6 +1,6 @@
 ---
 title: Sodium potassium hexakis(formato) ferrate(III)
-tags: sodium, potassium, iron, formate, complex, double salt
+tags: sodium, potassium, iron, formate, complex, double salt, no literature
 date: 2021-02-24
 ---
 Formula: \ce{(Na,K)3[Fe(HCOO)6]} (exact ratio not known to me)

@@ -1,6 +1,6 @@
 ---
 title: Hexakis(urea) iron(III) ethyl sulfate
-tags: iron, urea, complex, alkyl sulfate, semiorganic, hexakis urea iron
+tags: iron, urea, complex, alkyl sulfate, semiorganic, hexakis urea iron, no literature
 date: 2021-12-24
 ---
 Formula: \ce{[Fe(CON2H4)6](C2H5SO4)3}

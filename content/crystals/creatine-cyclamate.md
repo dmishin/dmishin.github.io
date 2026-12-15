@@ -39,3 +39,6 @@ Then I mixed roughly stoichiometric amounts of creatine and cyclamic acid and di
 I also have one failed preparation attempt, when instead of the expected crystals I obtained thin flat plates, typical for cyclamates. I suspect, it failed because I decided to heat the solution slightly to improve dissolution. Apparently, elevated temperature and high acidity cause the transformation of creatine to creatinine. The same transformation apparently happens at room temperature too, but it is slow enough.
 
 More photos: [imgur gallery](https://imgur.com/gallery/Sw4VOxx)
+
+## References
+* [US patent 11970435, Taste-modified creatine salts, compounds, compositions and uses thereof](https://patents.google.com/patent/US11970435B2/en), lists cyclamate among the possible anions

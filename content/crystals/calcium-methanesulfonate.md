@@ -5,7 +5,7 @@ date: 2022-05-15
 ---
 Formula: \ce{Ca(CH3SO3)2}
 
-<!-- TODO: find image (Reddit video https://v.redd.it/2jrvwc7qkpz81) -->
+[![Calcium methanesulfonate](/crystals/images/calcium-methanesulfonate/ca-metso3.jpg?size=640:)](/crystals/images/calcium-methanesulfonate/ca-metso3.jpg)
 
 <!--more-->
 

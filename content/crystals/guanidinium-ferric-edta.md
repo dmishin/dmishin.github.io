@@ -31,3 +31,6 @@ The overall equation for calculating the stoichiometry is:
 
 
 More photos: [imgur gallery](https://imgur.com/gallery/jzWRuJr)
+
+## References
+* Ya. M. Nesterova, T. N. Polynova, M. A. Porai-Koshits et al., crystal structure of the guanidinium salt of iron(III) ethylenediaminetetraacetate, trihydrate, Koord. Khim. 1 (1975), No. 5 (in Russian)

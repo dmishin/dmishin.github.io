@@ -38,3 +38,6 @@ All copper compounds are moderately toxic. Avoid ingestion.
 [![Copper β-alanine salt](/crystals/images/copper-beta-alanine/dsc04733.jpg?size=640:)](/crystals/images/copper-beta-alanine/dsc04733.jpg)
 
 [![Copper β-alanine salt](/crystals/images/copper-beta-alanine/dsc04737.jpg?size=640:)](/crystals/images/copper-beta-alanine/dsc04737.jpg)
+
+## References
+* K. Tomita, [Über die Kupfersalze der ω-Amino-säuren. III. Über die Kristallstruktur von Kupfersalz des β-Alanins](https://doi.org/10.1246/bcsj.34.297), Bull. Chem. Soc. Jpn. 34 (1961) 297–300

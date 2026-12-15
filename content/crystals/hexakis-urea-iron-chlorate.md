@@ -1,6 +1,6 @@
 ---
 title: Hexakis(urea) iron(III) chlorate
-tags: iron, urea, complex, chlorate, semiorganic, hexakis urea iron
+tags: iron, urea, complex, chlorate, semiorganic, hexakis urea iron, no literature
 date: 2020-11-21
 ---
 Formula: \ce{[Fe(CON2H4)6](ClO3)3}
@@ -27,3 +27,8 @@ The equation of the reaction is:
 I tried to use freshly prepared iron(III) sulfate instead of alum, but it was too acidic and caused the chlorate to decompose, producing noxious fumes. With recrystallized alum there is no such problem: the solution has no smell.
 
 [![Hexakis urea iron clhorate](/crystals/images/hexakis-urea-iron-chlorate/urea-fe-clo3-2.jpg?size=640:)](/crystals/images/hexakis-urea-iron-chlorate/urea-fe-clo3-2.jpg)
+
+## More photos
+[![Hexakis(urea) iron(III) chlorate](/crystals/images/hexakis-urea-iron-chlorate/u-fe-clo3-good-1.jpg?size=640:)](/crystals/images/hexakis-urea-iron-chlorate/u-fe-clo3-good-1.jpg)
+
+[![Hexakis(urea) iron(III) chlorate](/crystals/images/hexakis-urea-iron-chlorate/u-fe-clo3-good-2.jpg?size=640:)](/crystals/images/hexakis-urea-iron-chlorate/u-fe-clo3-good-2.jpg)

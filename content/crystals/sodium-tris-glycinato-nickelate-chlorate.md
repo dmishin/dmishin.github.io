@@ -1,6 +1,6 @@
 ---
 title: Sodium tris(glycinato) nickelate(II) chlorate
-tags: sodium, nickel, glycine, chlorate, complex, double salt, amino acid
+tags: sodium, nickel, glycine, chlorate, complex, double salt, amino acid, no literature
 date: 2021-04-14
 ---
 Formula (supposed): \ce{Na2[Ni(NH2CH2COO)3]ClO3}

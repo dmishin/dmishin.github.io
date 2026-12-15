@@ -14,3 +14,6 @@ This is another step in my exploration of crystals containing the complex cation
 Surprisingly to me, its shape is very different from that of the analogous chloride (here is [an example by u/PikBul](https://www.reddit.com/r/crystalgrowing/comments/urz2cv/fen2h4co6cl3/)). Still, I think that the crystal has trigonal symmetry, though it is not easy to notice due to the slightly uneven development of the crystal faces (caused by growing in a very small 10 ml beaker).
 
 Unfortunately, when exposed to dry air, this material whitens quite fast (within a few weeks), so it probably contains some water of crystallization.
+
+## References
+* K. A. Béres, Z. Homonnay, L. Kótai, [Hexakis(urea-O)iron Complex Salts as a Versatile Material Family: Overview of Their Properties and Applications](https://doi.org/10.1021/acsomega.3c09635), ACS Omega 9 (2024) 11148–11167

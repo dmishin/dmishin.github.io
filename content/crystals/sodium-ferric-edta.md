@@ -18,3 +18,6 @@ The crystals were grown from aqueous solution by slow evaporation; growth time w
 They have low symmetry and a complex shape, with striations visible on some faces. Obtaining single crystals is somewhat complicated, because this compound nucleates very easily, but polycrystalline aggregates look great. Small crystals are brown; bigger ones are almost black.
 
 More photos: [imgur gallery](https://imgur.com/a/Uh9gl)
+
+## References
+* N. V. Novozhilova, T. N. Polynova, M. A. Porai-Koshits, L. I. Martynenko, [Crystal structure of sodium iron(III) ethylenediaminetetraacetate trihydrate](https://doi.org/10.1007/BF00747214), J. Struct. Chem. 15 (1974) 621

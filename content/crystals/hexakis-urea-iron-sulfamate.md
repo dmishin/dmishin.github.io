@@ -1,6 +1,6 @@
 ---
 title: Hexakis(urea) iron(III) sulfamate
-tags: iron, urea, complex, sulfamate, semiorganic, hexakis urea iron
+tags: iron, urea, complex, sulfamate, semiorganic, hexakis urea iron, no literature
 date: 2022-02-21
 ---
 Formula: \ce{[Fe(CON2H4)6](NH2SO3)3}

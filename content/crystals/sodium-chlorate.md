@@ -21,6 +21,10 @@ I added 3.3 g of borax per 140 g of solution saturated at room temperature. Acco
 
 Despite the slow growth (the specimen was grown in 3 weeks), the shape is somewhat irregular. Maybe I should have used less borax.
 
+[![Tetrahedral sodium chlorate](/crystals/images/sodium-chlorate/tet-naclo3-1.jpg?size=640:)](/crystals/images/sodium-chlorate/tet-naclo3-1.jpg)
+
+[![Tetrahedral sodium chlorate](/crystals/images/sodium-chlorate/tet-naclo3-2.jpg?size=640:)](/crystals/images/sodium-chlorate/tet-naclo3-2.jpg)
+
 Photos of the tetrahedral crystals: [imgur gallery](https://imgur.com/gallery/JdJQ17s)
 
 ## Quick growth from an alkaline solution

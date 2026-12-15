@@ -16,3 +16,6 @@ This material is easy to prepare: mix stoichiometric amounts of ferric nitrate a
 As always, it was grown using the slow evaporation method. The crystal has a very complicated shape with many faces and does not seem to be prone to dehydration. However, small cracks started to appear after it was taken out of the solution.
 
 More photos: [imgur gallery](https://imgur.com/gallery/dirmV2w)
+
+## References
+* K. A. Béres, Z. Homonnay, L. Kótai, [Hexakis(urea-O)iron Complex Salts as a Versatile Material Family: Overview of Their Properties and Applications](https://doi.org/10.1021/acsomega.3c09635), ACS Omega 9 (2024) 11148–11167
