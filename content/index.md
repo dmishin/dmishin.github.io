@@ -89,7 +89,8 @@ A plain text language inspired by TeX, that compiles to DOCX documents. It is **
 * [ReDocx browser demo](./vibeware/redocx/) that runs directly in your browser thanks to Pyodide! (what a time to be alive)
 
 ## Hilbert pong
-A cute, simple game of pong in 3D. There is, however, a trick: 3D space is mapped to the screen using Hilbert curves! Can a person learn to play it? Who knows. I almost managed to. AI tools make writing such experiments so easy!
+This game is an experiment in human learning and perception. The idea is simple: it is a game of 3D ball and bat game, where player tried to destroy blocks and not loose the ball. There is, however, a twist: the whole 3D volume of the game is mapped to the 2D screen using a pair of Hilbert curves. This gives an approximately-local mapping: balls ane blocks in the volume become more-or-less compact spots on the plane. 
+Can a person learn to play it, effectively, learning the "see" the whole 3D volume? Who knows. I almost managed to. AI tools make writing simple experiments like this so easy!
 
 * [Hilbert pong](./vibeware/hilbert-pong)
 * [Hilbert pong sources](https://github.com/dmishin/hilbert-pong) (MIT)
