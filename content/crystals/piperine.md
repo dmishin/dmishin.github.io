@@ -1,6 +1,6 @@
 ---
-title: Piperine
-tags: organic
+title: Piperine and piperine triiodide
+tags: organic, alcaloid, iodine, polyiodide
 date: 2026-12-15
 ---
 Formula: \ce{C17H19NO3}
@@ -8,10 +8,15 @@ Formula: \ce{C17H19NO3}
 [![Piperine](/crystals/images/piperine/piperine.jpg?size=640:)](/crystals/images/piperine/piperine.jpg)
 
 <!--more-->
+## Piperine
+Piperine was extracted from black pepper using [NileRed's procedure](https://www.youtube.com/watch?v=YGZddY3R1pU).
 
-<!-- TODO: write text -->
+Crystallized from isopropyl alcohol, it finally produced shiny elongated crystals!
 
 ## Piperine triiodide
+Piperine \ce{HI3} adduct crystals, recrystallized from acetone. Every literature reference describes it as "steel-blue needles", but I'd say it is just black. 
+
+
 [![Piperine triiodide](/crystals/images/piperine/piperine-hi3.jpg?size=640:)](/crystals/images/piperine/piperine-hi3.jpg)
 
 [![Piperine triiodide](/crystals/images/piperine/piperine-hi3-1.jpg?size=640:)](/crystals/images/piperine/piperine-hi3-1.jpg)
