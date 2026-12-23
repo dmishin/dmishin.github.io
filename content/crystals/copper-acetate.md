@@ -44,4 +44,3 @@ Like all copper compounds, it is moderately toxic, so avoid eating it.
 
 ## References
 * [Wikipedia](https://en.wikipedia.org/wiki/Copper%28II%29_acetate)
-* [Crystal growing site in Russian](https://sites.google.com/site/crystallsgrowing/crystal_compounds/acetates/copper_acetate)

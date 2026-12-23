@@ -42,5 +42,4 @@ The compound is generally safe, though can irritate the skin.
 * [Wikipedia](https://en.wikipedia.org/wiki/Ammonium_iron%28II%29_sulfate)
 * Mindat: [mohrite](http://www.mindat.org/min-2742.html)
 * Links in Russian:
-    * [Crystal growing site](https://sites.google.com/site/crystallsgrowing/crystal_compounds/sulfates-tutton_salts/iron_ii_ammonium_sulfate) (much better specimens than mine...)
     * [Youtube video](https://www.youtube.com/watch?v=f3ky1-1c2GE)

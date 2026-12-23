@@ -92,5 +92,4 @@ Together with crystals of [potassium alum](potassium-alum.md)
 [![Ferric Alum](/crystals/images/ferric-alum/compare2-dsc01333.jpg?size=640:)](/crystals/images/ferric-alum/compare2-dsc01333.jpg)
 
 ## References
-* [This compound on the Russian crystal growing site](https://sites.google.com/site/crystallsgrowing/crystal_compounds/sulfates-alums/iron_ii_ammonium_sulfate)
 * [Wikipedia](https://en.wikipedia.org/wiki/Ammonium_iron%28III%29_sulfate)

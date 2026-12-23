@@ -71,4 +71,3 @@ The compound is mostly safe. In the past, it was used in medicine.
 ## References
 * [Wikipedia article](https://en.wikipedia.org/wiki/Potassium_sodium_tartrate)
 * [My blog post](http://dmishin.blogspot.com/2014/11/crystal-growing-rochelle-salt.html)
-* [Crystal growing site in Russian](https://sites.google.com/site/crystallsgrowing/crystal_compounds/tartrates/sodium_potassium_tartrate), with some gorgeous samples, much better than mine.
